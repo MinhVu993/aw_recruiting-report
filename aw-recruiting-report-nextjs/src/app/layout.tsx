@@ -7,6 +7,7 @@ import { AppTourProvider } from "@/components/tour/AppTourProvider";
 import { Header } from "@/components/layout/Header";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { RouteGuard } from "@/components/auth/RouteGuard";
+import { AuthComp } from "@/components/auth/AuthComp";
 
 export const metadata: Metadata = {
   title: "AW-Recruiting-report",
@@ -43,6 +44,7 @@ export default function RootLayout({
           Chuyển đến nội dung chính
         </a>
         <SessionProvider>
+          <AuthComp />
           <RouteGuard>
             <DialogProvider>
               <ScannerProvider>

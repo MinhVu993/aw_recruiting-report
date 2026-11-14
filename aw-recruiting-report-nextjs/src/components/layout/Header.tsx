@@ -8,7 +8,7 @@ import { useTranslation } from "@/hooks/useTranslation";
 import { TourTriggerButton } from "@/components/tour/TourTriggerButton";
 
 export const Header: React.FC = () => {
-  const { user, currentLocale, setLocale } = useSession();
+  const { user, isLoading, currentLocale, setLocale } = useSession();
   const { t } = useTranslation();
 
   return (
@@ -92,7 +92,7 @@ export const Header: React.FC = () => {
           {/* User Profile */}
           <div className="flex flex-col justify-center text-left leading-tight">
             <div className="text-[13px] font-bold text-slate-800 tracking-tight truncate max-w-[220px]">
-              {user.name || "黃明羽 (Vu.Huynh)"}
+              {isLoading ? "..." : user.name || "Guest"}
             </div>
             <div className="text-[11px] text-slate-500 font-normal tracking-tight mt-0.5 truncate max-w-[220px]">
               {user.empno && user.dept
@@ -101,7 +101,7 @@ export const Header: React.FC = () => {
                 ? user.empno
                 : user.dept
                 ? user.dept
-                : "038146 | TIT00302"}
+                : "--"}
             </div>
           </div>
         </div>
