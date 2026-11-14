@@ -89,11 +89,14 @@ export function isDifferentUserIdentity(
 ): boolean {
   if (!candidate || !current) return false;
   const cEmp = String(candidate.empno || "").trim().toLowerCase();
-  const cUsr = String(candidate.username || "").trim().toLowerCase();
   const uEmp = String(current.empno || "").trim().toLowerCase();
-  const uUsr = String(current.username || "").trim().toLowerCase();
+  if (cEmp && uEmp) {
+    return cEmp !== uEmp;
+  }
 
-  return Boolean((cEmp && uEmp && cEmp !== uEmp) || (cUsr && uUsr && cUsr !== uUsr));
+  const cUsr = String(candidate.username || "").trim().toLowerCase();
+  const uUsr = String(current.username || "").trim().toLowerCase();
+  return Boolean(cUsr && uUsr && cUsr !== uUsr);
 }
 
 export function buildUserSessionFromPayload(

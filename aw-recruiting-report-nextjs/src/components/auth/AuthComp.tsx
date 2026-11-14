@@ -22,28 +22,29 @@ export const AuthComp = ({
   appId = PORTAL_APP_ID,
   navigatePortal = true,
 }: AuthCompProps) => {
-  const { user, login, setIsLoading } = useSession();
-  const verifyingRef = useRef(false);
-
-  const isDev =
-    typeof window !== "undefined" &&
-    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
-
-  const toPortal = () => {
-    if (DISABLE_AUTH_SESSION || isDev || !navigatePortal) {
-      return;
-    }
-
-    const portalUrl = process.env.NEXT_PUBLIC_PORTAL_URL || "http://gmo021.cansportsvg.com";
-    if (window.location.search !== "") {
-      window.location.href = `${portalUrl}/?target=${btoa(window.location.href)}`;
-    } else {
-      window.location.href = portalUrl;
-    }
-  };
+  const { login, setIsLoading } = useSession();
+  const hasResolvedRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (hasResolvedRef.current) return;
+    hasResolvedRef.current = true;
+
+    const isDev =
+      window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+
+    const toPortal = () => {
+      if (DISABLE_AUTH_SESSION || isDev || !navigatePortal) {
+        return;
+      }
+
+      const portalUrl = process.env.NEXT_PUBLIC_PORTAL_URL || "http://gmo021.cansportsvg.com";
+      if (window.location.search !== "") {
+        window.location.href = `${portalUrl}/?target=${btoa(window.location.href)}`;
+      } else {
+        window.location.href = portalUrl;
+      }
+    };
 
     const urlParams = new URLSearchParams(window.location.search);
     const tokenFromUrl =
@@ -62,24 +63,6 @@ export const AuthComp = ({
         window.location.pathname + (urlParams.toString() ? `?${urlParams.toString()}` : "");
       window.history.replaceState({}, "", cleanUrl);
     }
-
-    const activeToken = localStorage.getItem("session-token");
-    const verifiedToken = localStorage.getItem("verified-session-token");
-    const isNewSessionToken = Boolean(activeToken && activeToken !== verifiedToken);
-    const isTokenMismatchWithUser = Boolean(
-      activeToken && user.sessionToken && activeToken !== user.sessionToken
-    );
-    const vueAuth = readPortalVueAuth();
-    const isDifferentVueUser = isDifferentUserIdentity(vueAuth, user);
-
-    // If user is already hydrated and matches current token/extension account, no re-verification needed
-    if (user.empno && !isNewSessionToken && !isDifferentVueUser && !isTokenMismatchWithUser) {
-      setIsLoading(false);
-      return;
-    }
-
-    if (verifyingRef.current) return;
-    verifyingRef.current = true;
 
     const syncLocalDept = async (payload: {
       empno: string;
@@ -105,38 +88,64 @@ export const AuthComp = ({
       return payload.dept || "";
     };
 
-    const resolveSession = async () => {
+    const resolveSessionOnce = async () => {
       try {
-        // 1. Use local cached session if no new token or account change occurred
-        if (!tokenFromUrl && !isNewSessionToken && !isDifferentVueUser && !isTokenMismatchWithUser) {
-          const savedUserStr =
-            localStorage.getItem("user-session") ||
-            localStorage.getItem("aw-recruiting-report-session") ||
-            localStorage.getItem("recruiting-report-session");
-          if (savedUserStr) {
-            try {
-              const saved = JSON.parse(savedUserStr);
-              if (saved && saved.empno) {
-                const resolvedDept = saved.dept
-                  ? saved.dept
-                  : await syncLocalDept({ empno: saved.empno, name: saved.name });
-                login({ ...saved, dept: resolvedDept });
-                return;
-              }
-            } catch {
-              // Continue to next source
-            }
+        const activeToken = localStorage.getItem("session-token");
+        const verifiedToken = localStorage.getItem("verified-session-token");
+        const isNewSessionToken = Boolean(activeToken && activeToken !== verifiedToken);
+        const vueAuth = readPortalVueAuth();
+
+        const savedUserStr =
+          localStorage.getItem("user-session") ||
+          localStorage.getItem("aw-recruiting-report-session") ||
+          localStorage.getItem("recruiting-report-session");
+
+        let savedUser: Record<string, unknown> | null = null;
+        if (savedUserStr) {
+          try {
+            savedUser = JSON.parse(savedUserStr);
+          } catch {
+            savedUser = null;
           }
         }
 
-        // 2. Validate active SSO session-token via server-side bridge (/api/auth/session)
-        const sessionToken = localStorage.getItem("session-token");
-        if (sessionToken) {
+        const isTokenMismatchWithSaved = Boolean(
+          activeToken && savedUser?.sessionToken && activeToken !== savedUser.sessionToken
+        );
+        const isDifferentVueUser = Boolean(
+          savedUser && isDifferentUserIdentity(vueAuth, savedUser as { empno?: string; username?: string })
+        );
+
+        // 1. Cached session already verified for current token & user -> done with 0 API calls
+        if (
+          !tokenFromUrl &&
+          !isNewSessionToken &&
+          !isTokenMismatchWithSaved &&
+          !isDifferentVueUser &&
+          savedUser?.empno
+        ) {
+          if (!savedUser.dept) {
+            const resolvedDept = await syncLocalDept({
+              empno: String(savedUser.empno),
+              name: String(savedUser.name || ""),
+            });
+            if (resolvedDept) {
+              login({
+                ...buildUserSessionFromPayload(savedUser, activeToken || undefined),
+                dept: resolvedDept,
+              });
+            }
+          }
+          return;
+        }
+
+        // 2. Validate SSO session-token ONCE via /api/auth/session
+        if (activeToken) {
           const sessionRes = await fetch("/api/auth/session", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              session_token: sessionToken,
+              session_token: activeToken,
               app,
               app_id: appId,
             }),
@@ -151,16 +160,14 @@ export const AuthComp = ({
                     `[AuthComp] Dev mode: User ${result.data.empno} does not have app_id=${appId}, bypassing access check.`
                   );
                 } else {
-                  alert(
-                    "Access Denied\n拒绝访问\nBạn không có quyền truy cập ứng dụng này."
-                  );
+                  alert("Access Denied\n拒绝访问\nBạn không có quyền truy cập ứng dụng này.");
                   window.location.href =
                     process.env.NEXT_PUBLIC_PORTAL_URL || "http://gmo021.cansportsvg.com";
                   return;
                 }
               }
 
-              localStorage.setItem("verified-session-token", sessionToken);
+              localStorage.setItem("verified-session-token", activeToken);
 
               const rawData = result.data as Record<string, unknown>;
               const empno = String(rawData.empno || rawData.username || "").trim();
@@ -174,24 +181,21 @@ export const AuthComp = ({
 
               const finalUser = buildUserSessionFromPayload(
                 { ...rawData, dept: syncedDept },
-                sessionToken
+                activeToken
               );
               login(finalUser);
               return;
             }
           }
+
+          // Clear invalid/expired token so subsequent renders/reloads don't retry it forever
+          localStorage.removeItem("session-token");
+          localStorage.removeItem("verified-session-token");
         }
 
         // 3. Fallback: vg-touch-panel-auth / vue-session-key (Portal SSO localStorage / Extension)
-        const fallbackVueAuth = readPortalVueAuth();
-        if (fallbackVueAuth && (fallbackVueAuth.empno || fallbackVueAuth.username)) {
-          if (sessionToken) {
-            localStorage.setItem("verified-session-token", sessionToken);
-          }
-          const baseUser = buildUserSessionFromPayload(
-            fallbackVueAuth,
-            sessionToken || undefined
-          );
+        if (vueAuth && (vueAuth.empno || vueAuth.username)) {
+          const baseUser = buildUserSessionFromPayload(vueAuth, activeToken || undefined);
           if (!baseUser.dept && baseUser.empno) {
             baseUser.dept = await syncLocalDept({
               empno: baseUser.empno,
@@ -224,28 +228,17 @@ export const AuthComp = ({
         }
       } catch (err) {
         console.error("[AuthComp] Error resolving session:", err);
-        if (isDev) {
-          login({
-            empno: "DEV_ADMIN",
-            name: "Dev Administrator",
-            username: "admin.dev",
-            dept: "IT",
-            factory: "aw",
-            allowedFactories: ["aw"],
-            role: "admin",
-          });
-        }
       } finally {
-        verifyingRef.current = false;
         setIsLoading(false);
       }
     };
 
-    resolveSession();
-  }, [user, login, setIsLoading, app, appId, isDev, navigatePortal]);
+    resolveSessionOnce();
+    // Intentionally run strictly once on mount so navigating or updating user never re-triggers /api/auth/session
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return null;
 };
 
 export default AuthComp;
-
