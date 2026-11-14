@@ -41,7 +41,7 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV PORT=3002
+ENV PORT=7307
 ENV HOSTNAME="0.0.0.0"
 
 # Create secure non-root user
@@ -57,6 +57,6 @@ COPY --from=builder --chown=nextjs:nodejs /app/output ./output
 
 USER nextjs
 
-EXPOSE 3002
+EXPOSE 7307
 
 CMD ["node", "server.js"]
