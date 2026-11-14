@@ -83,3 +83,4 @@ export function isPathAllowed(role: AppRole, pathname: string): boolean {
 export function getDefaultRedirectForRole(_role: AppRole): string {
   return "/candidates";
 }
+

@@ -710,17 +710,17 @@ function DemandContent() {
             {/* Show/Hide Columns Button */}
             <button
               onClick={() => setShowColumnDialog(true)}
-              className="h-8 w-8 rounded-md bg-white hover:bg-slate-100 dark:bg-[#131316] dark:hover:bg-[#202026] text-slate-700 dark:text-slate-300 border border-[#d8dce2] dark:border-[#26262C] flex items-center justify-center transition-colors shrink-0 shadow-xs"
+              className="h-8 w-8 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center transition-colors shrink-0 shadow-xs cursor-pointer"
               title={t("columnSettings")}
             >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-white" />
             </button>
 
             {/* Sync All Demands Button */}
             <button
               onClick={handleManualSyncMpr}
               disabled={syncingMpr || loading}
-              className="h-8 px-2.5 rounded-md bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors shrink-0 shadow-xs active:scale-[0.97] cursor-pointer"
+              className="h-8 px-2.5 rounded-md bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors shrink-0 shadow-xs active:scale-[0.97] cursor-pointer"
               title="Đồng bộ tất cả chỉ tiêu tuyển dụng & đối soát số lượng đã tuyển"
             >
               <RefreshCw className={`w-3.5 h-3.5 text-white ${syncingMpr ? "animate-spin" : ""}`} />
@@ -733,10 +733,10 @@ function DemandContent() {
             <button
               onClick={fetchDemands}
               disabled={loading}
-              className="h-8 w-8 rounded-md bg-white hover:bg-slate-100 dark:bg-[#131316] dark:hover:bg-[#202026] text-slate-700 dark:text-slate-300 border border-[#d8dce2] dark:border-[#26262C] flex items-center justify-center transition-colors shrink-0 shadow-xs"
+              className="h-8 w-8 rounded-md bg-sky-600 hover:bg-sky-700 text-white flex items-center justify-center transition-colors shrink-0 shadow-xs cursor-pointer"
               title={t("refresh")}
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-sky-600" : ""}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-white ${loading ? "animate-spin" : ""}`} />
             </button>
           </div>
         </div>
@@ -773,7 +773,7 @@ function DemandContent() {
               resetAllFilters();
               window.history.replaceState(null, "", "/demand");
             }}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white dark:bg-zinc-800 border border-sky-300 text-xs font-bold text-sky-700 dark:text-sky-300 hover:bg-sky-100 transition-colors shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-orange-600 hover:bg-orange-700 text-xs font-bold text-white transition-colors shadow-xs cursor-pointer"
           >
             <X className="w-3.5 h-3.5" /> {t("clearFilters")}
           </button>
@@ -795,7 +795,7 @@ function DemandContent() {
           <button
             id="btn-reset-all-excel-filters"
             onClick={resetAllFilters}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white dark:bg-zinc-800 border border-sky-300 dark:border-sky-800 text-xs font-bold text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-950 transition-colors shadow-2xs"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-600 text-xs font-bold text-white transition-colors shadow-xs cursor-pointer"
           >
             <X className="w-3.5 h-3.5" /> {t("clearFilters")}
           </button>
@@ -1667,7 +1667,7 @@ function DemandContent() {
                         handleDeleteDemand(editingItem);
                         setShowAddEditModal(false);
                       }}
-                      className="h-8 px-3 rounded-md bg-rose-50 hover:bg-rose-100 text-rose-600 dark:bg-rose-950/30 dark:hover:bg-rose-900/40 text-xs font-semibold inline-flex items-center space-x-1.5 transition-colors"
+                      className="h-8 px-3 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center space-x-1.5 transition-colors shadow-xs cursor-pointer"
                       title={t("delete")}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -1679,14 +1679,14 @@ function DemandContent() {
                   <button
                     type="button"
                     onClick={() => setShowAddEditModal(false)}
-                    className="h-8 px-4 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300"
+                    className="h-8 px-4 rounded-md bg-slate-600 hover:bg-slate-700 text-xs font-bold text-white cursor-pointer"
                   >
                     {t("cancel")}
                   </button>
                   <button
                     type="submit"
                     disabled={saving}
-                    className="h-8 px-4 rounded-md bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold inline-flex items-center space-x-1.5 shadow-xs"
+                    className="h-8 px-4 rounded-md bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold inline-flex items-center space-x-1.5 shadow-xs cursor-pointer"
                   >
                     <Save className="w-3.5 h-3.5" />
                     <span>{saving ? t("savingCandidate") : editingItem ? t("update") : t("saveDemandAction")}</span>
@@ -1761,7 +1761,7 @@ function DemandContent() {
             <div className="px-4 py-2.5 bg-[#f1f3f6] dark:bg-[#131316] border-t border-[#d8dce2] dark:border-[#26262C] flex justify-end">
               <button
                 onClick={() => setShowColumnDialog(false)}
-                className="h-7 px-3.5 rounded-md bg-sky-600 text-white text-xs font-bold"
+                className="h-7 px-3.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer shadow-xs"
               >
                 {t("confirm")}
               </button>

@@ -1404,7 +1404,7 @@ function CandidatesContent() {
           <button
             onClick={handleManualSyncMpr}
             disabled={syncingMpr || loading}
-            className="h-9 px-3 rounded-md bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-xs font-bold text-white shadow-xs inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97] cursor-pointer"
+            className="h-9 px-3 rounded-md bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-xs font-bold text-white shadow-xs inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97] cursor-pointer"
             title="Đồng bộ danh sách nhân viên đã cấp thẻ & thôi việc sang App MPR"
             aria-label="Đồng bộ MPR"
           >
@@ -1419,12 +1419,12 @@ function CandidatesContent() {
 
           <button
             onClick={fetchCandidates}
-            className="h-9 w-9 rounded-md bg-zinc-50 dark:bg-[#131316] border border-zinc-200 dark:border-[#26262C] inline-flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-[#222228] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/50 active:scale-[0.97]"
+            className="h-9 w-9 rounded-md bg-sky-600 hover:bg-sky-700 text-white inline-flex items-center justify-center shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500/50 active:scale-[0.97] cursor-pointer"
             title={t("refresh", "Làm mới")}
             aria-label="Tải lại dữ liệu ứng viên"
           >
             <RefreshCw
-              className={`w-4 h-4 ${loading ? "animate-spin text-rose-500 dark:text-rose-400" : ""}`}
+              className={`w-4 h-4 text-white ${loading ? "animate-spin" : ""}`}
               aria-hidden="true"
             />
           </button>
@@ -1511,7 +1511,7 @@ function CandidatesContent() {
             onClick={() => {
               window.location.href = "/candidates";
             }}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white dark:bg-zinc-800 border border-rose-200 dark:border-rose-800 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-950 transition-colors shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-orange-600 hover:bg-orange-700 text-xs font-bold text-white transition-colors shadow-xs cursor-pointer"
           >
             <X className="w-3.5 h-3.5" /> {t("clearFilter", "Bỏ lọc")}
           </button>
@@ -1533,7 +1533,7 @@ function CandidatesContent() {
           <button
             id="btn-reset-candidates-excel-filters"
             onClick={resetAllFilters}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white dark:bg-zinc-800 border border-rose-300 dark:border-rose-800 text-xs font-bold text-rose-600 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-950 transition-colors shadow-2xs cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-700 text-xs font-bold text-white transition-colors shadow-xs cursor-pointer"
           >
             <X className="w-3.5 h-3.5" /> {t("clearFilters", "Xóa lọc")}
           </button>
@@ -2071,7 +2071,7 @@ function CandidatesContent() {
                         ) : c.reg ? (
                           <button
                             onClick={() => handleOpenEmpnoModal(c)}
-                            className="text-[11px] font-bold text-rose-600 dark:text-rose-400 hover:underline px-1.5 py-0.5 rounded hover:bg-rose-50 dark:hover:bg-rose-950/40 inline-flex items-center gap-1 cursor-pointer transition-colors"
+                            className="text-[11px] font-bold bg-violet-600 hover:bg-violet-700 text-white px-2 py-0.5 rounded inline-flex items-center gap-1 cursor-pointer transition-colors shadow-2xs"
                             title="Bấm để cấp mã thẻ cho nhân viên đã nhận việc này"
                           >
                             <CreditCard className="w-3 h-3" /> Cấp mã
@@ -2086,7 +2086,7 @@ function CandidatesContent() {
                         {c.notes ? (
                           <button
                             onClick={() => setNoteDialogCandidate(c)}
-                            className="p-1 rounded text-zinc-500 dark:text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors"
+                            className="p-1 rounded bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 hover:bg-amber-200 dark:hover:bg-amber-900/60 transition-colors cursor-pointer"
                             title="Xem chi tiết ghi chú"
                           >
                             <Info className="w-3.5 h-3.5" />
@@ -2110,14 +2110,12 @@ function CandidatesContent() {
             {/* Cấp mã thẻ mới (Set new empno) */}
             <button
               onClick={() => handleOpenEmpnoModal()}
-              className={`h-7 px-3 rounded-md text-xs font-bold inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97] cursor-pointer shadow-xs ${
-                selectedIds.length > 0
-                  ? "bg-rose-600 hover:bg-rose-700 text-white"
-                  : "bg-white dark:bg-[#222228] hover:bg-zinc-100 dark:hover:bg-[#2e2e38] text-rose-600 dark:text-rose-400 border border-rose-300 dark:border-rose-900/60"
+              className={`h-7 px-3 rounded-md bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97] cursor-pointer shadow-xs ${
+                selectedIds.length > 0 ? "ring-2 ring-violet-400/70" : ""
               }`}
               title="Cấp mã thẻ cho nhân sự đã đến nhận việc thực tế (act_en_date) và cấn trừ Nhu cầu"
             >
-              <CreditCard className="w-3.5 h-3.5" aria-hidden="true" />
+              <CreditCard className="w-3.5 h-3.5 text-white" aria-hidden="true" />
               <span>{t("setEmpno", "Cấu hình MST")}</span>
             </button>
 
@@ -2125,10 +2123,10 @@ function CandidatesContent() {
             <button
               onClick={handleExportAll}
               disabled={isExporting}
-              className="h-7 px-3 rounded-md bg-white dark:bg-[#18181C] hover:bg-zinc-100 dark:hover:bg-[#222228] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-[#26262C] text-xs font-semibold inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97] disabled:opacity-60"
+              className="h-7 px-3 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97] disabled:opacity-60 cursor-pointer shadow-xs"
               title="Xuất toàn bộ dữ liệu đang lọc ra Excel"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              <FileSpreadsheet className="w-3.5 h-3.5 text-white" aria-hidden="true" />
               <span>{t("exportAll", "Xuất tất cả dữ liệu")}</span>
             </button>
 
@@ -2136,30 +2134,30 @@ function CandidatesContent() {
             <button
               onClick={handleExportHrm}
               disabled={isExporting}
-              className="h-7 px-3 rounded-md bg-white dark:bg-[#18181C] hover:bg-zinc-100 dark:hover:bg-[#222228] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-[#26262C] text-xs font-semibold inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97] disabled:opacity-60"
+              className="h-7 px-3 rounded-md bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97] disabled:opacity-60 cursor-pointer shadow-xs"
               title="Xuất mẫu file HRM chuẩn HUM0020100A theo danh sách đang lọc"
             >
-              <Download className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" aria-hidden="true" />
+              <Download className="w-3.5 h-3.5 text-white" aria-hidden="true" />
               <span>{t("exportHRM", "Xuất HRM")}</span>
             </button>
 
             {/* Thẻ chưa quẹt BQT (Unswiped Card) */}
             <button
               onClick={handlePrintBqt}
-              className="h-7 px-3 rounded-md bg-white dark:bg-[#18181C] hover:bg-zinc-100 dark:hover:bg-[#222228] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-[#26262C] text-xs font-semibold inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97]"
+              className="h-7 px-3 rounded-md bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97] cursor-pointer shadow-xs"
               title="In danh sách thẻ chưa quẹt BQT (HR02-SP001-11)"
             >
-              <Printer className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" aria-hidden="true" />
+              <Printer className="w-3.5 h-3.5 text-white" aria-hidden="true" />
               <span>{t("unswipedCard", "In BQT")}</span>
             </button>
 
             {/* In DS Tuyển dụng (Print Hires) */}
             <button
               onClick={handlePrintHires}
-              className="h-7 px-3 rounded-md bg-white dark:bg-[#18181C] hover:bg-zinc-100 dark:hover:bg-[#222228] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-[#26262C] text-xs font-semibold inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97]"
+              className="h-7 px-3 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center justify-center space-x-1.5 transition-colors duration-150 active:scale-[0.97] cursor-pointer shadow-xs"
               title="In bảng theo dõi công nhân viên đến tuyển dụng"
             >
-              <Printer className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+              <Printer className="w-3.5 h-3.5 text-white" aria-hidden="true" />
               <span>{t("printHires", "In danh sách")}</span>
             </button>
 
@@ -2465,7 +2463,7 @@ function CandidatesContent() {
                   type="button"
                   onClick={() => setAssigningEmpno(false)}
                   disabled={empnoModalLoading}
-                  className="h-8 px-3.5 rounded-md bg-white dark:bg-[#202026] hover:bg-zinc-100 dark:hover:bg-[#2a2a32] text-xs font-semibold text-zinc-700 dark:text-zinc-300 border border-zinc-300 dark:border-[#2e2e38] transition-colors cursor-pointer"
+                  className="h-8 px-3.5 rounded-md bg-slate-600 hover:bg-slate-700 text-xs font-bold text-white transition-colors cursor-pointer"
                 >
                   Hủy bỏ
                 </button>
@@ -2473,7 +2471,7 @@ function CandidatesContent() {
                   type="button"
                   onClick={handleAssignEmpno}
                   disabled={empnoModalLoading}
-                  className="h-8 px-4 rounded-md bg-rose-600 hover:bg-rose-700 text-xs font-bold text-white shadow-xs inline-flex items-center justify-center space-x-1.5 transition-all duration-150 active:scale-[0.97] cursor-pointer disabled:opacity-50"
+                  className="h-8 px-4 rounded-md bg-fuchsia-600 hover:bg-fuchsia-700 text-xs font-bold text-white shadow-xs inline-flex items-center justify-center space-x-1.5 transition-all duration-150 active:scale-[0.97] cursor-pointer disabled:opacity-50"
                 >
                   {empnoModalLoading ? (
                     <>
@@ -2539,7 +2537,7 @@ function CandidatesContent() {
             <div className="flex justify-end pt-1">
               <button
                 onClick={() => setNoteDialogCandidate(null)}
-                className="h-7 px-3 rounded-md bg-zinc-100 dark:bg-[#222228] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white inline-flex items-center justify-center transition-colors"
+                className="h-7 px-3 rounded-md bg-slate-600 hover:bg-slate-700 text-xs font-bold text-white inline-flex items-center justify-center transition-colors cursor-pointer"
               >
                 Đóng
               </button>
@@ -2713,7 +2711,7 @@ function CandidatesContent() {
                 <button
                   type="button"
                   onClick={() => setRegConfirmCandidate(null)}
-                  className="h-9 px-4 rounded-xl bg-zinc-100 dark:bg-[#222228] hover:bg-zinc-200 dark:hover:bg-[#2c2c34] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white inline-flex items-center justify-center active:scale-[0.97] transition-all"
+                  className="h-9 px-4 rounded-xl bg-slate-600 hover:bg-slate-700 text-xs font-bold text-white inline-flex items-center justify-center active:scale-[0.97] transition-all cursor-pointer"
                 >
                   Hủy bỏ
                 </button>

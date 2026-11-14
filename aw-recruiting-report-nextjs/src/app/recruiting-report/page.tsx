@@ -550,10 +550,10 @@ function RecruitingReportContent() {
           <div className="relative">
             <button
               onClick={() => setShowColMenu((prev) => !prev)}
-              className="h-8 px-2.5 rounded-md bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#26262C] text-xs font-semibold text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-[#222228] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-8 px-2.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-xs font-bold text-white shadow-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               title={t("toggleColumns", "Ẩn/Hiện Cột")}
             >
-              <Settings className="w-3.5 h-3.5 text-zinc-500" />
+              <Settings className="w-3.5 h-3.5 text-white" />
               <span className="hidden sm:inline">{t("toggleColumns", "Ẩn/Hiện Cột")}</span>
             </button>
             {showColMenu && (
@@ -593,17 +593,17 @@ function RecruitingReportContent() {
 
           <button
             onClick={() => fetchReport()}
-            className="h-8 w-8 rounded-md bg-white dark:bg-[#131316] border border-zinc-200 dark:border-[#26262C] inline-flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:bg-zinc-100 transition-colors cursor-pointer"
+            className="h-8 w-8 rounded-md bg-sky-600 hover:bg-sky-700 inline-flex items-center justify-center text-white shadow-xs transition-colors cursor-pointer"
             title={t("refresh", "Làm mới")}
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-rose-500" : ""}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-white ${loading ? "animate-spin" : ""}`} />
           </button>
 
           <button
             onClick={handleExportExcel}
             className="h-8 px-3 rounded-md bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
-            <FileSpreadsheet className="w-3.5 h-3.5" />
+            <FileSpreadsheet className="w-3.5 h-3.5 text-white" />
             <span>{t("exportExcel", "Xuất Excel")}</span>
           </button>
         </div>
@@ -713,7 +713,7 @@ function RecruitingReportContent() {
                 setSelectedUnit("all");
                 resetAllFilters();
               }}
-              className="h-7 px-2.5 rounded bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-[11px] font-bold text-rose-600 dark:text-rose-300 hover:bg-rose-100 inline-flex items-center gap-1 cursor-pointer"
+              className="h-7 px-2.5 rounded bg-amber-500 hover:bg-amber-600 text-[11px] font-bold text-white inline-flex items-center gap-1 cursor-pointer shadow-xs"
             >
               <X className="w-3 h-3" />
               {t("clearFilters", "Xóa lọc")}
@@ -1407,7 +1407,7 @@ function RecruitingReportContent() {
               <div className="flex justify-end pt-2">
                 <button
                   onClick={() => setNoteModalRow(null)}
-                  className="h-8 px-4 rounded-md bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-bold hover:opacity-90 cursor-pointer"
+                  className="h-8 px-4 rounded-md bg-slate-600 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer shadow-xs"
                 >
                   {t("close", "Đóng")}
                 </button>

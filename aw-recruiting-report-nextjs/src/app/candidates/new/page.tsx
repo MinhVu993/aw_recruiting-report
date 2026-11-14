@@ -1831,10 +1831,10 @@ const FALLBACK_DEMANDS = [
         <div className="flex items-center space-x-3">
           <Link
             href="/candidates"
-            className="h-9 px-3 rounded-md bg-white hover:bg-zinc-50 dark:bg-[#202025] dark:hover:bg-[#2a2a32] border border-zinc-300 dark:border-[#383842] text-xs font-bold text-zinc-800 dark:text-zinc-200 inline-flex items-center gap-1.5 transition-all shadow-xs"
+            className="h-9 px-3 rounded-md bg-slate-600 hover:bg-slate-700 text-xs font-bold text-white inline-flex items-center gap-1.5 transition-all shadow-xs"
             title={t("backToList", "Quay lại danh sách ứng viên")}
           >
-            <ArrowLeft className="w-4 h-4 text-zinc-700 dark:text-zinc-300 stroke-[2.5]" />
+            <ArrowLeft className="w-4 h-4 text-white stroke-[2.5]" />
             <span>{t("back", "Quay lại")}</span>
           </Link>
           <div>
@@ -1860,9 +1860,9 @@ const FALLBACK_DEMANDS = [
             <button
               type="button"
               onClick={() => setResignModalOpen(true)}
-              className="h-9 px-3.5 rounded-md bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400 border border-amber-500/40 text-xs font-bold inline-flex items-center space-x-1.5 transition-all shadow-xs"
+              className="h-9 px-3.5 rounded-md bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center space-x-1.5 transition-all shadow-xs cursor-pointer"
             >
-              <History className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <History className="w-4 h-4 text-white" />
               <span>{t("resignationHistory", "Lịch sử")} ({historyResult.count})</span>
             </button>
           )}
@@ -1968,7 +1968,7 @@ const FALLBACK_DEMANDS = [
                       type="button"
                       onClick={() => handleCheckHistory(form.cccd)}
                       disabled={checkingHistory || !form.cccd}
-                      className="h-full px-3.5 bg-zinc-100 hover:bg-zinc-200 dark:bg-[#25252c] dark:hover:bg-[#2f2f38] text-xs font-bold text-zinc-800 dark:text-zinc-200 border-l border-zinc-300 dark:border-[#383842] shrink-0 transition-colors cursor-pointer"
+                      className="h-full px-3.5 bg-cyan-600 hover:bg-cyan-700 disabled:opacity-50 text-xs font-bold text-white border-l border-cyan-700 shrink-0 transition-colors cursor-pointer"
                     >
                       {checkingHistory ? "..." : t("checkHistory", "Kiểm tra")}
                     </button>
@@ -2192,9 +2192,9 @@ const FALLBACK_DEMANDS = [
               <button
                 type="button"
                 onClick={() => setNewSourceModalOpen(true)}
-                className="h-8 px-3.5 rounded-md bg-red hover:bg-zinc-50 dark:bg-[#202025] dark:hover:bg-[#2a2a32] border border-zinc-300 dark:border-[#383842] text-xs font-bold text-zinc-800 dark:text-zinc-200 inline-flex items-center space-x-1.5 shadow-xs transition-colors"
+                className="h-8 px-3.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-xs font-bold text-white inline-flex items-center space-x-1.5 shadow-xs transition-colors cursor-pointer"
               >
-                <Plus className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400" />
+                <Plus className="w-3.5 h-3.5 text-white" />
                 <span>{t("addSource", "Thêm Nguồn TD")}</span>
               </button>
             </div>
@@ -2889,9 +2889,9 @@ const FALLBACK_DEMANDS = [
                 type="button"
                 onClick={handleDelete}
                 disabled={deleting}
-                className="h-9 px-3.5 rounded-md bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-300 dark:border-rose-800 text-xs font-bold inline-flex items-center space-x-1.5 transition-colors disabled:opacity-50 shadow-xs"
+                className="h-9 px-3.5 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold inline-flex items-center space-x-1.5 transition-colors disabled:opacity-50 shadow-xs cursor-pointer"
               >
-                <Trash2 className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                <Trash2 className="w-4 h-4 text-white" />
                 <span>{deleting ? t("deletingCandidate", "Đang xóa...") : t("deleteCandidate", "Xóa hồ sơ")}</span>
               </button>
             )}
@@ -2900,7 +2900,7 @@ const FALLBACK_DEMANDS = [
           <div className="flex items-center space-x-2">
             <Link
               href="/candidates"
-              className="h-9 px-4 rounded-md bg-white hover:bg-zinc-50 dark:bg-[#202025] dark:hover:bg-[#2a2a32] border border-zinc-300 dark:border-[#383842] text-xs font-bold text-zinc-800 dark:text-zinc-200 inline-flex items-center justify-center transition-colors shadow-xs"
+              className="h-9 px-4 rounded-md bg-slate-600 hover:bg-slate-700 text-xs font-bold text-white inline-flex items-center justify-center transition-colors shadow-xs"
             >
               {t("back", "Quay lại")}
             </Link>
@@ -2908,9 +2908,9 @@ const FALLBACK_DEMANDS = [
             <button
               type="button"
               onClick={handleReset}
-              className="h-9 px-4 rounded-md bg-white hover:bg-zinc-50 dark:bg-[#202025] dark:hover:bg-[#2a2a32] border border-zinc-300 dark:border-[#383842] text-xs font-bold text-zinc-800 dark:text-zinc-200 inline-flex items-center space-x-1.5 transition-colors shadow-xs"
+              className="h-9 px-4 rounded-md bg-purple-600 hover:bg-purple-700 text-xs font-bold text-white inline-flex items-center space-x-1.5 transition-colors shadow-xs cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4 text-zinc-600 dark:text-zinc-400" />
+              <RotateCcw className="w-4 h-4 text-white" />
               <span>{t("resetForm", "Nhập lại")}</span>
             </button>
 
@@ -3126,7 +3126,7 @@ const FALLBACK_DEMANDS = [
                     resetAllExcelFilters();
                     setDemandSearch("");
                   }}
-                  className="h-8 px-3 rounded-lg bg-zinc-200 hover:bg-zinc-300 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
+                  className="h-8 px-3 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-xs cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>{t("clearFilters")}</span>

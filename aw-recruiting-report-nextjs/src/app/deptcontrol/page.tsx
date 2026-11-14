@@ -363,28 +363,28 @@ export default function DeptControlPage() {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={exportExcel}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 rounded-lg hover:bg-emerald-100 transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors shadow-sm cursor-pointer"
               title="Xuất file Excel"
             >
-              <FileSpreadsheet className="w-4 h-4" />
+              <FileSpreadsheet className="w-4 h-4 text-white" />
               <span>Xuất Excel</span>
             </button>
 
             <button
               onClick={fetchDepts}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-200 transition-colors shadow-sm disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-sky-600 hover:bg-sky-700 rounded-lg transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
               title="Tải lại dữ liệu"
             >
-              <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin text-rose-600" : ""}`} />
+              <RefreshCw className={`w-4 h-4 text-white ${loading ? "animate-spin" : ""}`} />
               <span>Tải lại</span>
             </button>
 
             <button
               onClick={openAddModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 rounded-lg shadow-sm transition-all"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-sm transition-all cursor-pointer"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 text-white" />
               <span>Thêm mới</span>
             </button>
           </div>
@@ -523,7 +523,7 @@ export default function DeptControlPage() {
             {activeFilterCount > 0 && (
               <button
                 onClick={resetAllFilters}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/40 rounded-lg hover:bg-rose-100 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-white bg-amber-500 hover:bg-amber-600 rounded-lg transition-colors shadow-xs cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>Xóa lọc cột ({activeFilterCount})</span>
@@ -684,7 +684,7 @@ export default function DeptControlPage() {
                         <td className="py-2.5 px-3 text-center">
                           <button
                             onClick={() => openEditModal(item)}
-                            className="inline-flex items-center justify-center p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg transition-colors"
+                            className="inline-flex items-center justify-center p-1.5 text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors cursor-pointer shadow-2xs"
                             title="Chỉnh sửa thông tin"
                           >
                             <Edit2 className="w-4 h-4" />
@@ -926,14 +926,14 @@ export default function DeptControlPage() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                  className="px-4 py-2 text-xs font-bold text-white bg-slate-600 hover:bg-slate-700 rounded-lg transition-colors cursor-pointer"
                 >
                   Hủy bỏ
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-lg shadow-sm transition-all disabled:opacity-50"
+                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-bold text-white bg-violet-600 hover:bg-violet-700 rounded-lg shadow-sm transition-all disabled:opacity-50 cursor-pointer"
                 >
                   <Save className="w-4 h-4" />
                   <span>{submitting ? "Đang lưu..." : editingId ? "Lưu thay đổi" : "Tạo mới"}</span>

@@ -92,10 +92,10 @@ export default function PrintCenterHubPage() {
           <div className="flex items-center gap-2.5">
             <Link
               href="/candidates"
-              className="h-8 px-3.5 rounded-lg bg-slate-50 dark:bg-[#222228] hover:bg-slate-100 dark:hover:bg-[#2a2a32] border border-slate-200 dark:border-[#383842] text-slate-700 dark:text-[#F1F2F4] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors duration-150 active:scale-95 shadow-xs"
+              className="h-8 px-3.5 rounded-lg bg-slate-600 hover:bg-slate-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors duration-150 active:scale-95 shadow-xs"
             >
               <span>{t("backToCandidates")}</span>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
+              <ArrowRight className="w-3.5 h-3.5 text-white" />
             </Link>
           </div>
         </div>
@@ -105,20 +105,20 @@ export default function PrintCenterHubPage() {
       <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
         <button
           onClick={() => setFilter("all")}
-          className={`h-8 px-3.5 rounded-lg text-xs font-semibold transition-colors duration-150 active:scale-95 ${
+          className={`h-8 px-3.5 rounded-lg text-xs font-bold transition-colors duration-150 active:scale-95 cursor-pointer ${
             filter === "all"
-              ? "bg-rose-600 text-white shadow-xs font-bold"
-              : "bg-white dark:bg-[#18181C] text-slate-700 dark:text-[#8E929B] hover:text-slate-900 hover:bg-slate-50 dark:hover:text-white border border-slate-200 dark:border-[#26262C]"
+              ? "bg-rose-600 hover:bg-rose-700 text-white shadow-xs"
+              : "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 border border-indigo-200 dark:border-indigo-800"
           }`}
         >
           {t("allTemplates")} ({TEMPLATES.length})
         </button>
         <button
           onClick={() => setFilter("hr_list")}
-          className={`h-8 px-3.5 rounded-lg text-xs font-semibold transition-colors duration-150 active:scale-95 ${
+          className={`h-8 px-3.5 rounded-lg text-xs font-bold transition-colors duration-150 active:scale-95 cursor-pointer ${
             filter === "hr_list"
-              ? "bg-rose-600 text-white shadow-xs font-bold"
-              : "bg-white dark:bg-[#18181C] text-slate-700 dark:text-[#8E929B] hover:text-slate-900 hover:bg-slate-50 dark:hover:text-white border border-slate-200 dark:border-[#26262C]"
+              ? "bg-violet-600 hover:bg-violet-700 text-white shadow-xs"
+              : "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 border border-emerald-200 dark:border-emerald-800"
           }`}
         >
           {t("hrListTemplates")} ({TEMPLATES.filter((t) => t.category === "hr_list").length})
@@ -170,9 +170,9 @@ export default function PrintCenterHubPage() {
                 <Link
                   href={tpl.blankUrl}
                   target="_blank"
-                  className="h-8 px-3.5 rounded-lg bg-slate-50 dark:bg-[#222228] hover:bg-rose-600 hover:text-white dark:hover:bg-rose-600 dark:hover:text-white border border-slate-200 dark:border-[#383842] hover:border-rose-600 dark:hover:border-rose-600 text-slate-700 dark:text-zinc-200 text-xs font-semibold inline-flex items-center gap-1.5 transition-all active:scale-95 shadow-xs"
+                  className={`h-8 px-3.5 rounded-lg bg-gradient-to-r ${tpl.color} hover:opacity-90 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-all active:scale-95 shadow-xs`}
                 >
-                  <Printer className="w-3.5 h-3.5" />
+                  <Printer className="w-3.5 h-3.5 text-white" />
                   <span>{t("openBlankForm")}</span>
                 </Link>
               </div>

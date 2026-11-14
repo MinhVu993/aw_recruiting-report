@@ -248,3 +248,4 @@ export const AuthComp = ({
 };
 
 export default AuthComp;
+
