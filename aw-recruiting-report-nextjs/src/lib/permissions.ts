@@ -59,7 +59,7 @@ export function parseAppRole(appRoles: unknown, fallbackRole?: unknown): AppRole
 /**
  * Route access rules for aw-recruiting-report:
  * - admin: full access
- * - review / user: restricted from /deptcontrol and /intern
+ * - review / user: restricted from /deptcontrol
  */
 export function isPathAllowed(role: AppRole, pathname: string): boolean {
   const cleanPath = pathname.split("?")[0].replace(/\/+$/, "") || "/";
@@ -70,9 +70,7 @@ export function isPathAllowed(role: AppRole, pathname: string): boolean {
 
   if (
     cleanPath === "/deptcontrol" ||
-    cleanPath.startsWith("/deptcontrol/") ||
-    cleanPath === "/intern" ||
-    cleanPath.startsWith("/intern/")
+    cleanPath.startsWith("/deptcontrol/")
   ) {
     return false;
   }

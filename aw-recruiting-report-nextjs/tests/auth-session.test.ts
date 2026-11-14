@@ -27,11 +27,11 @@ test("normalizeRole and parseAppRole resolve admin, review, and user accurately"
   assert.equal(parseAppRole([], "admin"), "admin");
 });
 
-test("isPathAllowed restricts /deptcontrol and /intern to admin only", () => {
+test("isPathAllowed restricts /deptcontrol to admin only and allows /intern", () => {
   assert.equal(isPathAllowed("admin", "/deptcontrol"), true);
   assert.equal(isPathAllowed("admin", "/intern"), true);
   assert.equal(isPathAllowed("review", "/deptcontrol"), false);
-  assert.equal(isPathAllowed("review", "/intern/123"), false);
+  assert.equal(isPathAllowed("review", "/intern"), true);
   assert.equal(isPathAllowed("user", "/candidates"), true);
   assert.equal(getDefaultRedirectForRole("user"), "/candidates");
 });

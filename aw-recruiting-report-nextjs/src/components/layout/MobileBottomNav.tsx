@@ -56,14 +56,14 @@ export const MobileBottomNav: React.FC = () => {
   ];
 
   const secondaryNavItems = [
+    {
+      id: "intern",
+      href: "/intern",
+      label: t("intern", "Thực Tập Sinh"),
+      icon: GraduationCap,
+    },
     ...(isAdmin
       ? [
-          {
-            id: "intern",
-            href: "/intern",
-            label: t("intern", "Thực Tập Sinh"),
-            icon: GraduationCap,
-          },
           {
             id: "deptcontrol",
             href: "/deptcontrol",

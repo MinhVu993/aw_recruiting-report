@@ -100,12 +100,6 @@ export default function InternPage() {
   const { selectedFactory, isAdmin, isLoading } = useSession();
   const { showError } = useDialog();
 
-  useEffect(() => {
-    if (!isLoading && !isAdmin) {
-      router.replace("/");
-    }
-  }, [isLoading, isAdmin, router]);
-
   const [interns, setInterns] = useState<InternItem[]>([]);
   const [departments, setDepartments] = useState<DepartmentOption[]>([]);
   const [loading, setLoading] = useState<boolean>(true);

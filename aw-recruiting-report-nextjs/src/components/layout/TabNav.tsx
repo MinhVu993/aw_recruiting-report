@@ -30,14 +30,14 @@ export const TabNav: React.FC = () => {
   const { isAdmin } = useSession();
 
   // Role-based visible tabs:
-  // - 'admin': Thấy toàn bộ kể cả Thực Tập Sinh (Intern) và Quản Lý Bộ Phận (Dept Control)
-  // - Other roles: Thấy Ứng Viên, Nhu Cầu, Báo Cáo Tuyển Dụng, Mẫu In (Ẩn Intern và Dept Control)
+  // - 'admin': Thấy toàn bộ kể cả Quản Lý Bộ Phận (Dept Control)
+  // - Other roles: Thấy Ứng Viên, Nhu Cầu, Báo Cáo Tuyển Dụng, Thực Tập Sinh, Mẫu In (Ẩn Dept Control)
   const visibleTabs = tabs.filter((tab) => {
     if (isAdmin) {
       return true;
     }
-    // Non-admin roles
-    return tab.id !== "intern" && tab.id !== "deptcontrol";
+    // Non-admin roles (Bộ Phận chỉ dành cho admin)
+    return tab.id !== "deptcontrol";
   });
 
   const isActive = (href: string) => {
