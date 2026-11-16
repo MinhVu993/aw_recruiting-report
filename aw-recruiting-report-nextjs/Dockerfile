@@ -55,7 +55,11 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
 COPY --from=builder --chown=nextjs:nodejs /app/output ./output
 
-USER nextjs
+# Ensure storage directory exists with proper permissions
+RUN mkdir -p ./storage/aw-recruiting-report && chown -R nextjs:nodejs ./storage
+
+# Use root user so container has full read/write access to host-mounted storage volumes
+USER root
 
 EXPOSE 7307
 

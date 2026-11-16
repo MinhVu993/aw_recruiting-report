@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { writeFile, mkdir } from "node:fs/promises";
-import path from "node:path";
 import crypto from "node:crypto";
+import { saveFileToStorage } from "@/lib/storage";
 
 const MIME_TO_EXT: Record<string, string> = {
   "image/jpeg": ".jpg",
@@ -51,17 +50,12 @@ export async function POST(request: NextRequest) {
     const randomHex = crypto.randomBytes(16).toString("hex");
     const fileName = `${Date.now()}-${randomHex}${safeExt}`;
 
-    const uploadsDir = path.join(process.cwd(), "public", "uploads");
-    await mkdir(uploadsDir, { recursive: true });
-
-    const filePath = path.join(uploadsDir, fileName);
-    await writeFile(filePath, buffer);
-
-    const publicUrl = `/uploads/${fileName}`;
+    const saved = await saveFileToStorage(buffer, fileName);
 
     return NextResponse.json({
       success: true,
-      url: publicUrl,
+      url: saved.url,
+      path: saved.relativePath,
       fileName,
       size: file.size,
       mimeType: file.type,

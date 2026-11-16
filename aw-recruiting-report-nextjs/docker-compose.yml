@@ -16,13 +16,17 @@ services:
       - PORTAL_AUTH_API=${PORTAL_AUTH_API:-http://gmo021.cansportsvg.com/api}
       - NEXT_PUBLIC_PORTAL_API_URL=${NEXT_PUBLIC_PORTAL_API_URL:-http://gmo021.cansportsvg.com/api}
       - NEXT_PUBLIC_PORTAL_URL=${NEXT_PUBLIC_PORTAL_URL:-http://gmo021.cansportsvg.com}
+      - NEXT_PUBLIC_STORAGE_URL=${NEXT_PUBLIC_STORAGE_URL:-http://gmo021.cansportsvg.com/storage}
+      - STORAGE_PATH=/app/storage
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
+      # Mount trực tiếp thư mục lưu trữ thật của server Linux vào container:
+      - /home/psserver/storage:/app/storage
       - ./output:/app/output
     networks:
       - aw-recruiting-network
-
 networks:
   aw-recruiting-network:
     driver: bridge
+    # node scripts/sync-from-mysql.js
