@@ -454,7 +454,7 @@ export default function InternPage() {
       {/* ========================================================================= */}
       {/* TOP COCKPIT TOOLBAR */}
       {/* ========================================================================= */}
-      <div className="flex flex-col gap-2.5 bg-[#f1f3f6] dark:bg-[#18181C] border border-[#d8dce2] dark:border-[#26262C] rounded-xl p-2.5 sm:px-3.5 sm:py-2.5 mb-2.5 shadow-xs">
+      <div className="shrink-0 flex flex-col gap-2.5 bg-[#f1f3f6] dark:bg-[#18181C] border border-[#d8dce2] dark:border-[#26262C] rounded-xl p-2.5 sm:px-3.5 sm:py-2.5 mb-2.5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           {/* Left Title & Status Filter Tabs */}
           <div className="flex flex-wrap items-center gap-3 min-w-0">
@@ -570,7 +570,7 @@ export default function InternPage() {
       {/* ACTIVE EXCEL COLUMN FILTERS BANNER */}
       {/* ========================================================================= */}
       {activeFilterCount > 0 && (
-        <div className="flex items-center justify-between px-3 py-1.5 mb-2.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 rounded-lg text-xs animate-in fade-in duration-200">
+        <div className="shrink-0 flex items-center justify-between px-3 py-1.5 mb-2.5 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 rounded-lg text-xs animate-in fade-in duration-200">
           <div className="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-medium">
             <span className="font-bold">{t("activeFilters")}</span>
             <span className="bg-emerald-100 dark:bg-emerald-900/60 px-2 py-0.5 rounded font-extrabold text-emerald-800 dark:text-emerald-200 text-xs border border-emerald-300 dark:border-emerald-800">
@@ -595,7 +595,7 @@ export default function InternPage() {
       <div className="flex-1 min-h-0 w-full rounded-xl border border-[#d8dce2] dark:border-[#26262C] bg-white dark:bg-[#18181C] flex flex-col overflow-hidden shadow-xs">
         {/* Scrollable Table Area */}
         <div className="flex-1 min-h-0 overflow-y-auto overflow-x-auto custom-scrollbar">
-          <table className="w-full text-left text-xs whitespace-nowrap">
+          <table className="w-full h-full text-left text-xs whitespace-nowrap border-collapse">
             <thead className="sticky top-0 z-20 bg-[#e6e9ee] dark:bg-[#131316] border-b border-[#d0d5dd] dark:border-[#26262C]">
               <tr className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider select-none">
                 <th className="py-2.5 px-3 w-10 text-center">{t("stt")}</th>
@@ -950,14 +950,51 @@ export default function InternPage() {
                   </tr>
                 ))
               )}
+              {!loading && paginatedInterns.length > 0 && (
+                <tr aria-hidden="true" className="h-full border-0 pointer-events-none">
+                  <td colSpan={15} className="p-0 border-0" />
+                </tr>
+              )}
             </tbody>
+
+            {/* Sticky Summary Footer (Total Row) */}
+            {filteredInterns.length > 0 && (
+              <tfoot className="sticky bottom-0 z-20 bg-[#f1f3f6] dark:bg-[#131316] font-extrabold text-xs text-slate-900 dark:text-white select-none">
+                <tr>
+                  <td
+                    colSpan={3}
+                    className="sticky left-0 bottom-0 z-30 py-2.5 px-3 text-left uppercase tracking-wide text-emerald-600 dark:text-emerald-400 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)] whitespace-nowrap"
+                  >
+                    Σ {t("total", "TỔNG CỘNG")} ({filteredInterns.length})
+                  </td>
+                  <td className="sticky bottom-0 z-20 py-2.5 px-3 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2.5 px-3 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2.5 px-3 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2.5 px-3 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2.5 px-3 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2.5 px-3 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2.5 px-2.5 text-center tabular-nums text-emerald-600 dark:text-emerald-400 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)]">
+                    {filteredInterns.filter((i) => i.allowance).length}
+                  </td>
+                  <td className="sticky bottom-0 z-20 py-2.5 px-2.5 text-center tabular-nums text-sky-600 dark:text-sky-400 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)]">
+                    {filteredInterns.filter((i) => i.bus).length}
+                  </td>
+                  <td className="sticky bottom-0 z-20 py-2.5 px-3 text-center tabular-nums text-emerald-700 dark:text-emerald-300 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)] whitespace-nowrap">
+                    {filteredInterns.filter((i) => i.status === "active").length} {t("internActive", "Đang thực tập")}
+                  </td>
+                  <td className="sticky bottom-0 z-20 py-2.5 px-2.5 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2.5 px-2.5 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2.5 px-3 bg-[#f1f3f6] dark:bg-[#131316] shadow-[inset_0_2px_0_0_rgba(16,185,129,0.4)]" />
+                </tr>
+              </tfoot>
+            )}
           </table>
         </div>
 
         {/* ========================================================================= */}
         {/* TABLE FOOTER & PAGINATION */}
         {/* ========================================================================= */}
-        <div className="px-3.5 py-2 border-t border-[#d8dce2] dark:border-[#26262C] bg-[#f8fafc] dark:bg-[#131316] flex flex-wrap items-center justify-between gap-2.5">
+        <div className="shrink-0 px-3.5 py-2 border-t border-[#d8dce2] dark:border-[#26262C] bg-[#f8fafc] dark:bg-[#131316] flex flex-wrap items-center justify-between gap-2.5">
           {/* Left: Export Excel */}
           <div className="flex items-center space-x-2">
             <button

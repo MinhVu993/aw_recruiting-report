@@ -450,7 +450,7 @@ function RecruitingReportContent() {
   return (
     <div className="w-full h-full flex-1 min-h-0 flex flex-col p-2 sm:p-2.5 lg:p-3 gap-2 overflow-hidden bg-[#eaedf0] dark:bg-[#121214] text-zinc-900 dark:text-[#F1F2F4] transition-colors duration-200">
       {/* Row 1: Top Cockpit Toolbar */}
-      <div className="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-2 bg-[#f1f3f6] dark:bg-[#18181C] border border-[#d8dce2] dark:border-[#26262C] rounded-lg p-2 sm:px-3 sm:py-2 shadow-xs transition-colors duration-200">
+      <div className="shrink-0 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-2 bg-[#f1f3f6] dark:bg-[#18181C] border border-[#d8dce2] dark:border-[#26262C] rounded-lg p-2 sm:px-3 sm:py-2 shadow-xs transition-colors duration-200">
         {/* Left: Title & Factory Selector + Date Range */}
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="flex items-center space-x-2">
@@ -595,7 +595,7 @@ function RecruitingReportContent() {
       </div>
 
       {/* Row 2: Secondary Filter Bar (Position Chips + Cascading Division / Dept / Unit + KPI Summary Pills) */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 bg-[#f1f3f6] dark:bg-[#18181C] border border-[#d8dce2] dark:border-[#26262C] rounded-lg px-3 py-1.5 shadow-2xs">
+      <div className="shrink-0 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-2 bg-[#f1f3f6] dark:bg-[#18181C] border border-[#d8dce2] dark:border-[#26262C] rounded-lg px-3 py-1.5 shadow-2xs">
         {/* Position Chips */}
         <div className="flex flex-wrap items-center gap-1">
           <span className="text-[11px] font-bold text-zinc-500 dark:text-zinc-400 mr-1 inline-flex items-center gap-1">
@@ -710,7 +710,7 @@ function RecruitingReportContent() {
       {/* Main Data Table with Sticky Header & Sticky Summary Footer */}
       <div className="flex-1 min-h-0 w-full rounded-lg border border-[#d8dce2] dark:border-[#26262C] bg-white dark:bg-[#18181C] flex flex-col overflow-hidden shadow-xs">
         <div className="flex-1 min-h-0 overflow-auto custom-scrollbar">
-          <table className="w-full text-left text-xs whitespace-nowrap border-collapse">
+          <table className="w-full h-full text-left text-xs whitespace-nowrap border-collapse">
             <thead className="sticky top-0 z-20 bg-[#e6e9ee] dark:bg-[#121214] border-b border-[#d0d5dd] dark:border-[#26262C]">
               <tr className="text-[11px] font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider select-none">
                 {isColVisible("id_code") && (
@@ -1120,74 +1120,89 @@ function RecruitingReportContent() {
                   );
                 })
               )}
+              {!loading && paginatedRows.length > 0 && (
+                <tr aria-hidden="true" className="h-full border-0 pointer-events-none">
+                  <td colSpan={15} className="p-0 border-0" />
+                </tr>
+              )}
             </tbody>
 
             {/* Sticky Summary Footer (Total Row) */}
             {filteredRows.length > 0 && (
-              <tfoot className="sticky bottom-0 z-20 bg-zinc-100 dark:bg-[#1e1e24] border-t-2 border-rose-500/40 font-extrabold text-xs text-zinc-900 dark:text-white shadow-inner">
+              <tfoot className="sticky bottom-0 z-20 bg-[#f1f3f6] dark:bg-[#1e1e24] font-extrabold text-xs text-zinc-900 dark:text-white">
                 <tr>
                   {isColVisible("id_code") && (
-                    <td className="py-2.5 px-2.5 uppercase tracking-wide text-rose-600 dark:text-rose-400">
+                    <td className="sticky left-0 bottom-0 z-30 py-2.5 px-2.5 uppercase tracking-wide text-rose-600 dark:text-rose-400 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
                       Σ {t("total", "Tổng cộng")} ({filteredRows.length})
                     </td>
                   )}
-                  {isColVisible("dem_unit") && <td className="py-2.5 px-2.5"></td>}
-                  {isColVisible("dem_sub_department") && <td className="py-2.5 px-2.5"></td>}
-                  {isColVisible("dem_dept") && <td className="py-2.5 px-2.5"></td>}
-                  {isColVisible("dem_note") && <td className="py-2.5 px-2"></td>}
+                  {isColVisible("dem_unit") && (
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  )}
+                  {isColVisible("dem_sub_department") && (
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  )}
+                  {isColVisible("dem_dept") && (
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  )}
+                  {isColVisible("dem_note") && (
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  )}
 
                   {isColVisible("demand") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums text-blue-600 dark:text-blue-400 bg-blue-50/60 dark:bg-blue-950/30">
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 text-center tabular-nums text-blue-600 dark:text-blue-400 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
                       {summaryTotals.demand}
                     </td>
                   )}
 
-                  {isColVisible("position") && <td className="py-2.5 px-2.5"></td>}
+                  {isColVisible("position") && (
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  )}
 
                   {isColVisible("comeToInterview") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums text-indigo-600 dark:text-indigo-400">
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 text-center tabular-nums text-indigo-600 dark:text-indigo-400 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
                       {summaryTotals.comeToInterview}
                     </td>
                   )}
 
                   {isColVisible("accByHR") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums text-sky-600 dark:text-sky-400">
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 text-center tabular-nums text-sky-600 dark:text-sky-400 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
                       {summaryTotals.accByHR}
                     </td>
                   )}
 
                   {isColVisible("accByDept") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums text-violet-600 dark:text-violet-400">
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 text-center tabular-nums text-violet-600 dark:text-violet-400 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
                       {summaryTotals.accByDept}
                     </td>
                   )}
 
                   {isColVisible("expectedEnrollDate") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums text-teal-600 dark:text-teal-400">
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 text-center tabular-nums text-teal-600 dark:text-teal-400 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
                       {summaryTotals.expectedEnrollDate}
                     </td>
                   )}
 
                   {isColVisible("actualEnrollDate") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums text-emerald-600 dark:text-emerald-400 bg-emerald-50/60 dark:bg-emerald-950/30">
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 text-center tabular-nums text-emerald-600 dark:text-emerald-400 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
                       {summaryTotals.actualEnrollDate}
                     </td>
                   )}
 
                   {isColVisible("totalRecruitedUntilToday") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums text-emerald-700 dark:text-emerald-400">
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 text-center tabular-nums text-emerald-700 dark:text-emerald-400 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
                       {summaryTotals.totalRecruitedUntilToday}
                     </td>
                   )}
 
                   {isColVisible("stillInNeedUntilToday") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums text-amber-700 dark:text-amber-400">
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 text-center tabular-nums text-amber-700 dark:text-amber-400 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
                       {summaryTotals.stillInNeedUntilToday}
                     </td>
                   )}
 
                   {isColVisible("actualVacancies") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums text-rose-600 dark:text-rose-400 bg-amber-50/60 dark:bg-amber-950/30">
+                    <td className="sticky bottom-0 z-20 py-2.5 px-2.5 text-center tabular-nums text-rose-600 dark:text-rose-400 bg-[#f1f3f6] dark:bg-[#1e1e24] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
                       {summaryTotals.actualVacancies}
                     </td>
                   )}
@@ -1198,7 +1213,7 @@ function RecruitingReportContent() {
         </div>
 
         {/* Bottom Pagination Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#f1f3f6] dark:bg-[#141418] border-t border-[#d8dce2] dark:border-[#26262C] text-xs">
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#f1f3f6] dark:bg-[#141418] border-t border-[#d8dce2] dark:border-[#26262C] text-xs">
           <div className="flex items-center gap-2 text-zinc-600 dark:text-zinc-400 font-medium">
             <span>
               {t("showingCandidates", "Hiển thị")}{" "}

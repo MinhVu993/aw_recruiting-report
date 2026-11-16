@@ -1362,7 +1362,7 @@ function CandidatesContent() {
   return (
     <div className="w-full h-full flex-1 min-h-0 flex flex-col p-2 sm:p-2.5 lg:p-3 gap-2 overflow-hidden bg-[#eaedf0] dark:bg-[#121214] text-zinc-900 dark:text-[#F1F2F4] transition-colors duration-200">
       {/* Top Cockpit Toolbar: App Bar (Fidelity to pages/index.vue v-app-bar) */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2 bg-[#f1f3f6] dark:bg-[#18181C] border border-[#d8dce2] dark:border-[#26262C] rounded-lg p-2 sm:px-3 sm:py-2 shadow-xs transition-colors duration-200">
+      <div className="shrink-0 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2 bg-[#f1f3f6] dark:bg-[#18181C] border border-[#d8dce2] dark:border-[#26262C] rounded-lg p-2 sm:px-3 sm:py-2 shadow-xs transition-colors duration-200">
         {/* Left: Title */}
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center space-x-2">
@@ -1442,7 +1442,7 @@ function CandidatesContent() {
 
       {/* Active Demand, Recruited, or Drill-Through Filter Notification Banner */}
       {(activeDemandId || activeRecruitedOnly || paramDuty || paramGender || paramApplyDp || paramSource || paramEdu || paramAgeGroup || paramTimeRange || paramReportSource) && (
-        <div className="flex items-center justify-between px-3 py-2 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-lg text-xs shadow-xs animate-in fade-in duration-200">
+        <div className="shrink-0 flex items-center justify-between px-3 py-2 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-lg text-xs shadow-xs animate-in fade-in duration-200">
           <div className="flex flex-wrap items-center gap-2 text-rose-800 dark:text-rose-200 font-medium">
             <span className="font-bold">{t("filterCandidates", "Đang lọc ứng viên:")}</span>
             {activeDemandId && (
@@ -1520,7 +1520,7 @@ function CandidatesContent() {
 
       {/* Active Excel Column Filters Banner */}
       {activeFilterCount > 0 && (
-        <div className="flex items-center justify-between px-3 py-1.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-lg text-xs animate-in fade-in duration-200">
+        <div className="shrink-0 flex items-center justify-between px-3 py-1.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/60 rounded-lg text-xs animate-in fade-in duration-200">
           <div className="flex items-center gap-2 text-rose-800 dark:text-rose-300 font-medium">
             <span className="font-bold">{t("activeFilters", "Bộ lọc:")}</span>
             <span className="bg-rose-100 dark:bg-rose-900/60 px-2 py-0.5 rounded font-extrabold text-rose-800 dark:text-rose-200 text-xs border border-rose-300 dark:border-rose-800">
@@ -1544,7 +1544,7 @@ function CandidatesContent() {
       <div className="flex-1 min-h-0 w-full rounded-lg border border-[#d8dce2] dark:border-[#26262C] bg-white dark:bg-[#18181C] flex flex-col overflow-hidden shadow-xs transition-colors duration-200">
         {/* Table Body with Custom Scrollbar */}
         <div className="flex-1 min-h-0 overflow-y-auto overflow-x-auto custom-scrollbar">
-          <table className="w-full text-left text-xs whitespace-nowrap">
+          <table className="w-full h-full text-left text-xs whitespace-nowrap border-collapse">
             <thead className="sticky top-0 z-20 bg-[#e6e9ee] dark:bg-[#121214]/95 border-b border-[#d0d5dd] dark:border-[#26262C]">
               <tr className="text-xs font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider select-none">
                 {/* 1. Checkbox Select All */}
@@ -2099,12 +2099,53 @@ function CandidatesContent() {
                   );
                 })
               )}
+              {!(loading && candidates.length === 0) && paginatedCandidates.length > 0 && (
+                <tr aria-hidden="true" className="h-full border-0 pointer-events-none">
+                  <td colSpan={17} className="p-0 border-0" />
+                </tr>
+              )}
             </tbody>
+
+            {/* Sticky Summary Footer (Total Row) */}
+            {filteredCandidates.length > 0 && (
+              <tfoot className="sticky bottom-0 z-20 bg-[#f1f3f6] dark:bg-[#18181C] font-extrabold text-xs text-zinc-900 dark:text-white select-none">
+                <tr>
+                  <td
+                    colSpan={3}
+                    className="sticky left-0 bottom-0 z-30 py-2 px-2.5 text-left uppercase tracking-wide text-rose-600 dark:text-rose-400 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)] whitespace-nowrap"
+                  >
+                    Σ {t("total", "TỔNG CỘNG")} ({filteredCandidates.length})
+                  </td>
+                  <td className="sticky bottom-0 z-20 py-2 px-3 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2 px-2.5 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2 px-2 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2 px-3 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2 px-3 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2 px-2.5 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2 px-3 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2 px-2 text-center tabular-nums text-sky-600 dark:text-sky-400 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
+                    {filteredCandidates.filter((c) => c.hrAcQu).length}
+                  </td>
+                  <td className="sticky bottom-0 z-20 py-2 px-2 text-center tabular-nums text-indigo-600 dark:text-indigo-400 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
+                    {filteredCandidates.filter((c) => c.dpAcQu).length}
+                  </td>
+                  <td className="sticky bottom-0 z-20 py-2 px-2 text-center tabular-nums text-emerald-600 dark:text-emerald-400 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
+                    {filteredCandidates.filter((c) => c.reg).length}
+                  </td>
+                  <td className="sticky bottom-0 z-20 py-2 px-2.5 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2 px-2.5 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  <td className="sticky bottom-0 z-20 py-2 px-3 text-center tabular-nums text-rose-600 dark:text-[#fb7185] bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]">
+                    {filteredCandidates.filter((c) => c.empno && c.empno.trim() && c.empno.trim() !== "-").length}
+                  </td>
+                  <td className="sticky bottom-0 z-20 py-2 px-2 bg-[#f1f3f6] dark:bg-[#18181C] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                </tr>
+              </tfoot>
+            )}
           </table>
         </div>
 
         {/* Bottom Cockpit Action Bar & Pagination (Fidelity to pages/index.vue footer.prepend) */}
-        <div className="border-t border-[#d8dce2] dark:border-[#26262C] bg-[#f1f3f6] dark:bg-[#121214] px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs transition-colors duration-200">
+        <div className="shrink-0 border-t border-[#d8dce2] dark:border-[#26262C] bg-[#f1f3f6] dark:bg-[#121214] px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs transition-colors duration-200">
           {/* Left Action Buttons matching legacy app */}
           <div className="flex flex-wrap items-center gap-1.5">
             {/* Cấp mã thẻ mới (Set new empno) */}

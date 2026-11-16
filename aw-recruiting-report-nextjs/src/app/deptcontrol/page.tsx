@@ -339,10 +339,10 @@ export default function DeptControlPage() {
   const inactiveCount = depts.length - activeCount;
 
   return (
-    <div className="flex-1 w-full bg-[#eaedf0] dark:bg-[#121214] min-h-[calc(100vh-4rem)] p-4 md:p-6 transition-colors">
-      <div className="w-full flex flex-col gap-4">
+    <div className="w-full h-full flex-1 min-h-0 flex flex-col p-2.5 sm:p-3 gap-2.5 overflow-hidden bg-[#eaedf0] dark:bg-[#121214] transition-colors">
+      <div className="w-full flex-1 min-h-0 flex flex-col gap-2.5">
         {/* Header bar */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-[#1e1e20] p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div className="shrink-0 flex flex-col md:flex-row md:items-center justify-between gap-3 bg-white dark:bg-[#1e1e20] p-3 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 rounded-lg">
               <Building2 className="w-6 h-6" />
@@ -391,20 +391,20 @@ export default function DeptControlPage() {
         </div>
 
         {/* Stats summary cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="bg-white dark:bg-[#1e1e20] p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
+        <div className="shrink-0 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div className="bg-white dark:bg-[#1e1e20] p-3 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex items-center justify-between">
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Tổng số bộ phận</p>
-              <p className="text-2xl font-bold text-slate-800 dark:text-slate-100 mt-1">{depts.length}</p>
+              <p className="text-xl font-bold text-slate-800 dark:text-slate-100 mt-0.5">{depts.length}</p>
             </div>
-            <div className="p-3 bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 rounded-lg">
+            <div className="p-2.5 bg-blue-50 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 rounded-lg">
               <Layers className="w-5 h-5" />
             </div>
           </div>
 
           <div
             onClick={() => setStatusFilter(statusFilter === "active" ? "all" : "active")}
-            className={`cursor-pointer p-4 rounded-xl border shadow-sm flex items-center justify-between transition-all ${
+            className={`cursor-pointer p-3 rounded-xl border shadow-sm flex items-center justify-between transition-all ${
               statusFilter === "active"
                 ? "bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-400 ring-2 ring-emerald-500/20"
                 : "bg-white dark:bg-[#1e1e20] border-slate-200 dark:border-slate-800 hover:border-emerald-300"
@@ -412,16 +412,16 @@ export default function DeptControlPage() {
           >
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Đang hoạt động</p>
-              <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">{activeCount}</p>
+              <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">{activeCount}</p>
             </div>
-            <div className="p-3 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 rounded-lg">
+            <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 rounded-lg">
               <CheckCircle2 className="w-5 h-5" />
             </div>
           </div>
 
           <div
             onClick={() => setStatusFilter(statusFilter === "inactive" ? "all" : "inactive")}
-            className={`cursor-pointer p-4 rounded-xl border shadow-sm flex items-center justify-between transition-all ${
+            className={`cursor-pointer p-3 rounded-xl border shadow-sm flex items-center justify-between transition-all ${
               statusFilter === "inactive"
                 ? "bg-slate-100 dark:bg-slate-800 border-slate-400 ring-2 ring-slate-500/20"
                 : "bg-white dark:bg-[#1e1e20] border-slate-200 dark:border-slate-800 hover:border-slate-300"
@@ -429,16 +429,16 @@ export default function DeptControlPage() {
           >
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Ngừng hoạt động</p>
-              <p className="text-2xl font-bold text-slate-500 dark:text-slate-400 mt-1">{inactiveCount}</p>
+              <p className="text-xl font-bold text-slate-500 dark:text-slate-400 mt-0.5">{inactiveCount}</p>
             </div>
-            <div className="p-3 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 rounded-lg">
+            <div className="p-2.5 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 rounded-lg">
               <XCircle className="w-5 h-5" />
             </div>
           </div>
         </div>
 
         {/* Filter bar */}
-        <div className="bg-white dark:bg-[#1e1e20] p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row gap-3 items-center justify-between">
+        <div className="shrink-0 bg-white dark:bg-[#1e1e20] p-3 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row gap-3 items-center justify-between">
           <div className="flex flex-1 flex-wrap items-center gap-3 w-full">
             {/* Search input */}
             <div className="relative flex-1 min-w-[240px]">
@@ -537,11 +537,11 @@ export default function DeptControlPage() {
         </div>
 
         {/* Table card */}
-        <div className="bg-white dark:bg-[#1e1e20] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
-          <div className="overflow-x-auto min-h-[400px]">
-            <table className="w-full text-xs text-left border-collapse">
-              <thead>
-                <tr className="bg-slate-50 dark:bg-[#171719] border-b border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 uppercase tracking-wider text-[11px] font-bold">
+        <div className="flex-1 min-h-0 bg-white dark:bg-[#1e1e20] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col">
+          <div className="flex-1 min-h-0 overflow-auto custom-scrollbar">
+            <table className="w-full h-full text-xs text-left whitespace-nowrap border-collapse">
+              <thead className="sticky top-0 z-20 bg-[#e6e9ee] dark:bg-[#171719] border-b border-slate-200 dark:border-slate-800">
+                <tr className="text-slate-700 dark:text-slate-200 uppercase tracking-wider text-[11px] font-bold">
                   <th className="py-3 px-3 text-center w-12">STT</th>
                   <th className="py-3 px-3 text-center w-14">ID</th>
                   <th className="py-3 px-4">
@@ -694,12 +694,40 @@ export default function DeptControlPage() {
                     );
                   })
                 )}
+                {!loading && paginatedDepts.length > 0 && (
+                  <tr aria-hidden="true" className="h-full border-0 pointer-events-none">
+                    <td colSpan={10} className="p-0 border-0" />
+                  </tr>
+                )}
               </tbody>
+
+              {/* Sticky Summary Footer (Total Row) */}
+              {filteredData.length > 0 && (
+                <tfoot className="sticky bottom-0 z-20 bg-[#f1f3f6] dark:bg-[#171719] font-extrabold text-xs text-slate-900 dark:text-white select-none">
+                  <tr>
+                    <td
+                      colSpan={3}
+                      className="sticky left-0 bottom-0 z-30 py-2.5 px-3 text-left uppercase tracking-wide text-rose-600 dark:text-rose-400 bg-[#f1f3f6] dark:bg-[#171719] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)] whitespace-nowrap"
+                    >
+                      Σ TỔNG CỘNG ({filteredData.length} bộ phận)
+                    </td>
+                    <td className="sticky bottom-0 z-20 py-2.5 px-4 bg-[#f1f3f6] dark:bg-[#171719] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                    <td className="sticky bottom-0 z-20 py-2.5 px-4 bg-[#f1f3f6] dark:bg-[#171719] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                    <td className="sticky bottom-0 z-20 py-2.5 px-4 bg-[#f1f3f6] dark:bg-[#171719] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                    <td className="sticky bottom-0 z-20 py-2.5 px-3 bg-[#f1f3f6] dark:bg-[#171719] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                    <td className="sticky bottom-0 z-20 py-2.5 px-3 bg-[#f1f3f6] dark:bg-[#171719] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                    <td className="sticky bottom-0 z-20 py-2.5 px-3 text-center tabular-nums text-emerald-600 dark:text-emerald-400 bg-[#f1f3f6] dark:bg-[#171719] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)] whitespace-nowrap">
+                      {filteredData.filter((d) => d.active).length} hoạt động
+                    </td>
+                    <td className="sticky bottom-0 z-20 py-2.5 px-3 bg-[#f1f3f6] dark:bg-[#171719] shadow-[inset_0_2px_0_0_rgba(244,63,94,0.4)]" />
+                  </tr>
+                </tfoot>
+              )}
             </table>
           </div>
 
           {/* Pagination bar */}
-          <div className="bg-slate-50 dark:bg-[#171719] px-4 py-3 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
+          <div className="shrink-0 bg-slate-50 dark:bg-[#171719] px-4 py-2.5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400">
             <div className="flex items-center gap-2">
               <span>Hiển thị</span>
               <select
