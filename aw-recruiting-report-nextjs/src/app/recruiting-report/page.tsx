@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, Suspense } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import * as XLSX from "xlsx";
 import {
@@ -962,14 +961,8 @@ function RecruitingReportContent() {
                       className="hover:bg-rose-50/40 dark:hover:bg-zinc-800/40 transition-colors"
                     >
                       {isColVisible("id_code") && (
-                        <td className="py-2 px-2.5 font-mono font-bold text-rose-600 dark:text-rose-400">
-                          <Link
-                            href={`/demand?idCode=${encodeURIComponent(r.id_code)}`}
-                            className="hover:underline inline-flex items-center gap-1"
-                            title="Xem chi tiết nhu cầu"
-                          >
-                            {r.id_code}
-                          </Link>
+                        <td className="py-2 px-2.5 font-mono font-medium text-zinc-800 dark:text-zinc-200">
+                          {r.id_code}
                         </td>
                       )}
 
@@ -1008,122 +1001,62 @@ function RecruitingReportContent() {
                       )}
 
                       {isColVisible("demand") && (
-                        <td className="py-2 px-2.5 text-center font-bold tabular-nums bg-blue-50/30 dark:bg-blue-950/10">
-                          <Link
-                            href={`/demand?idCode=${encodeURIComponent(r.id_code)}`}
-                            className="text-blue-600 dark:text-blue-400 hover:underline px-1.5 py-0.5 rounded"
-                          >
-                            {r.demand}
-                          </Link>
+                        <td className="py-2 px-2.5 text-center font-semibold tabular-nums text-zinc-800 dark:text-zinc-200">
+                          {r.demand}
                         </td>
                       )}
 
                       {isColVisible("position") && (
-                        <td className="py-2 px-2.5">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
-                            {r.position}
-                          </span>
+                        <td className="py-2 px-2.5 text-zinc-700 dark:text-zinc-300">
+                          {r.position}
                         </td>
                       )}
 
                       {isColVisible("comeToInterview") && (
-                        <td className="py-2 px-2.5 text-center font-bold tabular-nums">
-                          {r.comeToInterview > 0 ? (
-                            <Link
-                              href={`/candidates?demand_id=${encodeURIComponent(r.id_code)}&fromDate=${fromDate}&toDate=${toDate}&reportSource=comeToInterview`}
-                              className="text-indigo-600 dark:text-indigo-400 hover:underline px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/40"
-                            >
-                              {r.comeToInterview}
-                            </Link>
-                          ) : (
-                            <span className="text-zinc-400">0</span>
-                          )}
+                        <td className="py-2 px-2.5 text-center tabular-nums text-zinc-700 dark:text-zinc-300">
+                          {r.comeToInterview}
                         </td>
                       )}
 
                       {isColVisible("accByHR") && (
-                        <td className="py-2 px-2.5 text-center font-bold tabular-nums">
-                          {r.accByHR > 0 ? (
-                            <Link
-                              href={`/candidates?demand_id=${encodeURIComponent(r.id_code)}&fromDate=${fromDate}&toDate=${toDate}&reportSource=accHR`}
-                              className="text-sky-600 dark:text-sky-400 hover:underline px-1.5 py-0.5 rounded bg-sky-50 dark:bg-sky-950/40"
-                            >
-                              {r.accByHR}
-                            </Link>
-                          ) : (
-                            <span className="text-zinc-400">0</span>
-                          )}
+                        <td className="py-2 px-2.5 text-center tabular-nums text-zinc-700 dark:text-zinc-300">
+                          {r.accByHR}
                         </td>
                       )}
 
                       {isColVisible("accByDept") && (
-                        <td className="py-2 px-2.5 text-center font-bold tabular-nums">
-                          {r.accByDept > 0 ? (
-                            <Link
-                              href={`/candidates?demand_id=${encodeURIComponent(r.id_code)}&fromDate=${fromDate}&toDate=${toDate}&reportSource=accDept`}
-                              className="text-violet-600 dark:text-violet-400 hover:underline px-1.5 py-0.5 rounded bg-violet-50 dark:bg-violet-950/40"
-                            >
-                              {r.accByDept}
-                            </Link>
-                          ) : (
-                            <span className="text-zinc-400">0</span>
-                          )}
+                        <td className="py-2 px-2.5 text-center tabular-nums text-zinc-700 dark:text-zinc-300">
+                          {r.accByDept}
                         </td>
                       )}
 
                       {isColVisible("expectedEnrollDate") && (
-                        <td className="py-2 px-2.5 text-center font-bold tabular-nums">
-                          {r.expectedEnrollDate > 0 ? (
-                            <Link
-                              href={`/candidates?demand_id=${encodeURIComponent(r.id_code)}&fromDate=${fromDate}&toDate=${toDate}&reportSource=expToEnroll`}
-                              className="text-teal-600 dark:text-teal-400 hover:underline px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/40"
-                            >
-                              {r.expectedEnrollDate}
-                            </Link>
-                          ) : (
-                            <span className="text-zinc-400">0</span>
-                          )}
+                        <td className="py-2 px-2.5 text-center tabular-nums text-zinc-700 dark:text-zinc-300">
+                          {r.expectedEnrollDate}
                         </td>
                       )}
 
                       {isColVisible("actualEnrollDate") && (
-                        <td className="py-2 px-2.5 text-center font-extrabold tabular-nums bg-emerald-50/30 dark:bg-emerald-950/10">
-                          {r.actualEnrollDate > 0 ? (
-                            <Link
-                              href={`/candidates?demand_id=${encodeURIComponent(r.id_code)}&fromDate=${fromDate}&toDate=${toDate}&reportSource=enrolled`}
-                              className="text-emerald-600 dark:text-emerald-400 hover:underline px-2 py-0.5 rounded bg-emerald-100/70 dark:bg-emerald-950/60"
-                            >
-                              {r.actualEnrollDate}
-                            </Link>
-                          ) : (
-                            <span className="text-zinc-400">0</span>
-                          )}
+                        <td className="py-2 px-2.5 text-center tabular-nums text-zinc-700 dark:text-zinc-300">
+                          {r.actualEnrollDate}
                         </td>
                       )}
 
                       {isColVisible("totalRecruitedUntilToday") && (
-                        <td className="py-2 px-2.5 text-center font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
+                        <td className="py-2 px-2.5 text-center tabular-nums text-zinc-700 dark:text-zinc-300">
                           {r.totalRecruitedUntilToday}
                         </td>
                       )}
 
                       {isColVisible("stillInNeedUntilToday") && (
-                        <td className="py-2 px-2.5 text-center font-bold tabular-nums text-amber-700 dark:text-amber-400">
+                        <td className="py-2 px-2.5 text-center tabular-nums text-zinc-700 dark:text-zinc-300">
                           {r.stillInNeedUntilToday}
                         </td>
                       )}
 
                       {isColVisible("actualVacancies") && (
-                        <td className="py-2 px-2.5 text-center font-extrabold tabular-nums bg-amber-50/30 dark:bg-amber-950/10">
-                          <span
-                            className={
-                              r.actualVacancies > 0
-                                ? "text-rose-600 dark:text-rose-400"
-                                : "text-emerald-600 dark:text-emerald-400"
-                            }
-                          >
-                            {r.actualVacancies}
-                          </span>
+                        <td className="py-2 px-2.5 text-center tabular-nums font-semibold text-zinc-800 dark:text-zinc-200">
+                          {r.actualVacancies}
                         </td>
                       )}
                     </tr>
