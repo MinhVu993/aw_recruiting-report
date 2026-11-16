@@ -30,7 +30,13 @@ import * as XLSX from "xlsx";
 import { useTableExcelFilter } from "@/hooks/useTableExcelFilter";
 import { ExcelColumnFilter } from "@/components/table/ExcelColumnFilter";
 import { useDialog } from "@/context/DialogContext";
-import { getDemandLoc } from "@/lib/demand-utils";
+import {
+  getDemandLoc,
+  isDemandClosed,
+  isDemandOnHold,
+  getDemandStatusCode,
+  calculateDemandPct,
+} from "@/lib/demand-utils";
 
 interface CandidateRecord {
   empno: string;
@@ -93,14 +99,10 @@ function DemandContent() {
 
   // Helper to compute display status matching table cell rendering
   const getDemandStatusLabel = (item: DemandItem) => {
-    const pct =
-      item.dem_amount > 0
-        ? Math.round((item.dem_recruited / item.dem_amount) * 100)
-        : 0;
-    if (item.status === "closed" || pct >= 100) {
+    if (isDemandClosed(item)) {
       return t("demandClosed", "Đã kết thúc");
     }
-    if (item.status === "on_hold" || Boolean(item.dem_pause_start_at)) {
+    if (isDemandOnHold(item)) {
       return t("demandOnHold", "Tạm dừng");
     }
     return t("demandRecruiting", "Đang tuyển");
@@ -212,6 +214,27 @@ function DemandContent() {
           } else if (Array.isArray(d.demCandidates)) {
             cList = d.demCandidates;
           }
+          const demAmountNum = Number(d.dem_amount ?? d.demAmount ?? 0);
+          const demRecruitedNum = Number(d.dem_recruited ?? d.demRecruited ?? 0);
+          const stocknumberNum = Number(d.stocknumber ?? Math.max(0, demAmountNum - demRecruitedNum));
+          const fulfilledVal = d.dem_fulfilled || d.demFulfilled || (demAmountNum === 0 ? "yes" : "no");
+          const fullfillDateVal = d.dem_fullfilldate || d.demFullfilldate || "";
+          const cancelDateVal = d.dem_cancel_date || d.demCancelDate || "";
+          const pauseStartVal = d.dem_pause_start_at || d.demPauseStartAt || "";
+          const pauseEndVal = d.dem_pause_end_at || d.demPauseEndAt || "";
+
+          const statusCode = getDemandStatusCode({
+            dem_amount: demAmountNum,
+            dem_recruited: demRecruitedNum,
+            stocknumber: stocknumberNum,
+            dem_fulfilled: fulfilledVal,
+            dem_fullfilldate: fullfillDateVal,
+            dem_cancel_date: cancelDateVal,
+            dem_pause_start_at: pauseStartVal,
+            dem_pause_end_at: pauseEndVal,
+            status: d.status || "",
+          });
+
           return {
             ...d,
             id_code: rawCode,
@@ -222,15 +245,19 @@ function DemandContent() {
             dem_unit_name: d.dem_unit_name || d.demUnitName || d.demUnit || "",
             dem_position: d.dem_position || d.demPosition || "",
             dem_sub_position: d.dem_sub_position || d.demSubPosition || "",
-            dem_amount: Number(d.dem_amount ?? d.demAmount ?? 0),
-            dem_recruited: Number(d.dem_recruited ?? d.demRecruited ?? 0),
-            stocknumber: Number(d.stocknumber ?? 0),
+            dem_amount: demAmountNum,
+            dem_recruited: demRecruitedNum,
+            stocknumber: stocknumberNum,
             key_in: d.key_in || (d.createdAt ? String(d.createdAt).split("T")[0] : "") || d.dem_inputdate || d.demInputdate || "",
             dem_inputdate: d.dem_inputdate || d.demInputdate || "",
-            dem_fulfilled: d.dem_fulfilled || d.demFulfilled || "no",
-            dem_fullfilldate: d.dem_fullfilldate || d.demFullfilldate || "",
+            dem_fulfilled: fulfilledVal,
+            dem_fullfilldate: fullfillDateVal,
             dem_note: d.dem_note || d.demNote || "",
+            dem_pause_start_at: pauseStartVal,
+            dem_pause_end_at: pauseEndVal,
+            dem_cancel_date: cancelDateVal,
             loc: getDemandLoc(d.dem_unit || d.demUnit),
+            status: statusCode,
             dem_candidates: cList,
             candidates_count: cList.length,
           };
@@ -573,7 +600,9 @@ function DemandContent() {
     ];
 
     const dataRows = filteredDemands.map((item) => {
-      const pct = item.dem_amount > 0 ? Math.round((item.dem_recruited / item.dem_amount) * 100) : 0;
+      const isClosed = isDemandClosed(item);
+      const isOnHold = !isClosed && isDemandOnHold(item);
+      const pct = calculateDemandPct(item);
       let noteStr = "";
       if (typeof item.dem_note === "string") {
         try {
@@ -598,7 +627,7 @@ function DemandContent() {
         item.dem_recruited,
         item.stocknumber,
         `${pct}%`,
-        item.status === "closed" ? "Đã kết thúc" : item.status === "on_hold" ? "Tạm dừng" : "Đang tuyển",
+        isClosed ? "Đã kết thúc" : isOnHold ? "Tạm dừng" : "Đang tuyển",
         item.dem_fullfilldate || "",
         item.candidates_count || 0,
         noteStr,
@@ -1062,10 +1091,9 @@ function DemandContent() {
                 </tr>
               ) : (
                 paginatedDemands.map((item, idx) => {
-                  const pct =
-                    item.dem_amount > 0
-                      ? Math.round((item.dem_recruited / item.dem_amount) * 100)
-                      : 0;
+                  const isClosed = isDemandClosed(item);
+                  const isOnHold = !isClosed && isDemandOnHold(item);
+                  const pct = calculateDemandPct(item);
 
                   return (
                     <tr
@@ -1171,9 +1199,9 @@ function DemandContent() {
                         <td className="py-2 px-3 text-center text-xs font-semibold">
                           <span
                             className={
-                              item.status === "closed" || pct >= 100
+                              isClosed
                                 ? "text-emerald-600 dark:text-emerald-400"
-                                : item.status === "on_hold" || item.dem_pause_start_at
+                                : isOnHold
                                 ? "text-amber-600 dark:text-amber-400"
                                 : "text-sky-600 dark:text-sky-400"
                             }

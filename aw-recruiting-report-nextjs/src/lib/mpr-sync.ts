@@ -251,7 +251,11 @@ export async function reconcileDemandAndSyncToMpr(
       if (existingDemand) {
         const demAmount = existingDemand.demAmount || 0;
         const demStock = Math.max(0, demAmount - actualRecruitedCount);
-        const demFulfilled = actualRecruitedCount >= demAmount && demAmount > 0;
+        const demFulfilled =
+          demAmount === 0 ||
+          (actualRecruitedCount >= demAmount && demAmount > 0) ||
+          existingDemand.demFulfilled === "yes" ||
+          Boolean(existingDemand.demFullfilldate);
         demandFullfillDate = demFulfilled
           ? latestEnDate || existingDemand.demFullfilldate || new Date().toISOString().slice(0, 10)
           : null;
@@ -581,7 +585,13 @@ export async function syncAllCandidatesAndResignToMpr(): Promise<{
 
     const demAmount = existingDemand.demAmount || 0;
     const demStock = Math.max(0, demAmount - actualRecruitedCount);
-    const demFulfilled = actualRecruitedCount >= demAmount && demAmount > 0 ? "yes" : "no";
+    const demFulfilled =
+      demAmount === 0 ||
+      (actualRecruitedCount >= demAmount && demAmount > 0) ||
+      existingDemand.demFulfilled === "yes" ||
+      Boolean(existingDemand.demFullfilldate)
+        ? "yes"
+        : "no";
     const demandFullfillDate =
       demFulfilled === "yes"
         ? latestEnDate || existingDemand.demFullfilldate || new Date().toISOString().slice(0, 10)

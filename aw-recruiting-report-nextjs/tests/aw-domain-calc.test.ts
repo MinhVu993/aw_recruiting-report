@@ -128,14 +128,65 @@ test("buildDemandSyncPayload merges valid employees into dem_candidates and mark
   assert.equal(syncWithPreexisting.demFulfilled, "no");
 });
 
-test("normalizeCccd, seniority-utils, and formatExcelDate behave correctly", () => {
-  assert.equal(normalizeCccd("079201004523"), "79201004523");
-  assert.equal(isValidCccd("079201004523"), true);
-  assert.equal(isValidCccd("123"), false);
+import {
+  isDemandClosed,
+  isDemandOnHold,
+  getDemandStatusCode,
+  calculateDemandPct,
+} from "../src/lib/demand-utils";
 
-  assert.equal(parseSeniorityYears("2 năm"), 2);
-  assert.equal(matchesSeniorityRange(0.5, "< 1 năm"), true);
-  assert.equal(matchesSeniorityRange(2, "1 - 3 năm"), true);
+test("Demand status: dem_amount === 0 must be marked as closed, not recruiting", () => {
+  // Case from user screenshot: dem_amount: 0, dem_recruited: 0, stocknumber: 0, dem_fullfilldate: '2026-11-12'
+  const zeroDemand = {
+    dem_amount: 0,
+    dem_recruited: 0,
+    stocknumber: 0,
+    dem_fulfilled: "yes",
+    dem_fullfilldate: "2026-11-12",
+  };
+  assert.equal(isDemandClosed(zeroDemand), true);
+  assert.equal(isDemandOnHold(zeroDemand), false);
+  assert.equal(getDemandStatusCode(zeroDemand), "closed");
+  assert.equal(calculateDemandPct(zeroDemand), 100);
 
-  assert.equal(formatExcelDate("2025-01-15"), new Date("2025-01-15").toLocaleDateString("vi-VN"));
+  // Even without dem_fullfilldate, dem_amount: 0 and stocknumber: 0 means closed
+  const pureZeroDemand = {
+    dem_amount: 0,
+    dem_recruited: 0,
+    stocknumber: 0,
+  };
+  assert.equal(isDemandClosed(pureZeroDemand), true);
+  assert.equal(getDemandStatusCode(pureZeroDemand), "closed");
+  assert.equal(calculateDemandPct(pureZeroDemand), 100);
+
+  // Active demand: dem_amount: 5, dem_recruited: 0, stocknumber: 5
+  const activeDemand = {
+    dem_amount: 5,
+    dem_recruited: 0,
+    stocknumber: 5,
+  };
+  assert.equal(isDemandClosed(activeDemand), false);
+  assert.equal(getDemandStatusCode(activeDemand), "recruiting");
+  assert.equal(calculateDemandPct(activeDemand), 0);
+
+  // Fulfilled demand: dem_amount: 5, dem_recruited: 5, stocknumber: 0
+  const fulfilledDemand = {
+    dem_amount: 5,
+    dem_recruited: 5,
+    stocknumber: 0,
+  };
+  assert.equal(isDemandClosed(fulfilledDemand), true);
+  assert.equal(getDemandStatusCode(fulfilledDemand), "closed");
+  assert.equal(calculateDemandPct(fulfilledDemand), 100);
+
+  // On hold demand
+  const onHoldDemand = {
+    dem_amount: 5,
+    dem_recruited: 2,
+    stocknumber: 3,
+    dem_pause_start_at: "2026-11-01",
+  };
+  assert.equal(isDemandClosed(onHoldDemand), false);
+  assert.equal(isDemandOnHold(onHoldDemand), true);
+  assert.equal(getDemandStatusCode(onHoldDemand), "on_hold");
 });

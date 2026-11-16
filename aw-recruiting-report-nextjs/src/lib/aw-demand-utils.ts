@@ -34,7 +34,7 @@ export function buildDemandSyncPayload(params: {
   }
 
   const demRecruited = candidates.length;
-  const isFulfilled = demRecruited >= params.demAmount;
+  const isFulfilled = params.demAmount === 0 || demRecruited >= params.demAmount;
   const stocknumber = Math.max(0, params.demAmount - demRecruited);
 
   return {
@@ -42,7 +42,7 @@ export function buildDemandSyncPayload(params: {
     demRecruited,
     stocknumber,
     demFulfilled: isFulfilled ? "yes" : "no",
-    demFullfilldate: isFulfilled ? latestActEnDate : null,
+    demFullfilldate: isFulfilled ? (latestActEnDate || new Date().toISOString().slice(0, 10)) : null,
   };
 }
 

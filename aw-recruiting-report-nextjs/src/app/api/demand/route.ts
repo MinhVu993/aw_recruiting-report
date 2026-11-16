@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { parseMultilangName } from "@/app/api/depts/dept-mapper";
+import { getDemandStatusCode } from "@/lib/demand-utils";
 
 export async function GET(request: NextRequest) {
   try {
@@ -78,6 +79,7 @@ export async function GET(request: NextRequest) {
       const parsedName = awDept ? parseMultilangName(awDept.name, unitCode) : null;
       return {
         ...d,
+        status: getDemandStatusCode(d),
         awDept,
         multilangName: parsedName,
       };
