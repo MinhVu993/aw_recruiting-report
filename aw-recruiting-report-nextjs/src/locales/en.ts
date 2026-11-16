@@ -675,10 +675,10 @@ export const en: Record<TranslationKey, string> = {
   // Recruiting Report Module
   comeToInterview: "Come To Interview",
   comeByBus: "Come By Bus",
-  accByHR: "Acc. By HR",
-  accByDept: "Acc. By Dept.",
+  accByHR: "Accepted By HR",
+  accByDept: "Accepted By Dept",
   deptAccRate: "Dept. Acc. Rate",
-  expToEnroll: "Exp. To Enroll",
+  expToEnroll: "Expected To Enroll",
   todayEnrolled: "Today Enrolled",
   employmentRate: "Employment Rate",
   offerCycleTimeAvg: "Offer Cycle Time Avg",

@@ -75,7 +75,7 @@ const POSITION_OPTIONS = [
   { key: "Staff (lang)", labelVi: "NV Ngôn ngữ", labelEn: "Staff (lang)", labelCn: "语言职员" },
   { key: "Leader", labelVi: "Cán bộ", labelEn: "Leader", labelCn: "干部" },
   { key: "Translator", labelVi: "Phiên dịch", labelEn: "Translator", labelCn: "翻译" },
-  { key: "Engineer", labelVi: "Kỹ sư", labelEn: "Engineer", labelCn: "工程师" },
+  { key: "Intern", labelVi: "Thực tập sinh", labelEn: "Intern", labelCn: "实习生" },
 ];
 
 function getDefaultDateRange() {
@@ -282,7 +282,7 @@ function RecruitingReportContent() {
     activeFilterCount,
   } = useTableExcelFilter(baseFilteredRows, {
     customExtractors: {
-      dem_unit: (r) => getUnitDisplayName(r),
+      dem_unit: (r) => r.dem_unit || "",
       dem_note: (r) => r.dem_note || "",
     },
     defaultSort: { key: "id", direction: "desc" },
@@ -378,53 +378,41 @@ function RecruitingReportContent() {
       return;
     }
 
-    const exportData = filteredRows.map((r, idx) => ({
-      STT: idx + 1,
-      [t("demandId", "Mã đơn")]: r.id_code,
-      [t("division", "Cấp sở")]: r.dem_dept,
+    const exportData = filteredRows.map((r) => ({
+      ID: r.id_code,
+      [t("deptUnit", "Đơn Vị")]: r.dem_unit || "",
       [t("department", "Bộ phận")]: r.dem_sub_department,
-      [t("unit", "Đơn vị")]: getUnitDisplayName(r),
-      [t("amount", "Nhu cầu")]: r.demand,
-      [t("position", "Vị trí")]: r.position,
-      [t("comeToInterview", "Đến phỏng vấn")]: r.comeToInterview,
-      [t("comeByBus", "Đi bằng xe bus")]: r.comeByBus,
-      [t("accByHR", "HR Duyệt")]: r.accByHR,
-      [t("accByDept", "BP Duyệt")]: r.accByDept,
-      [t("deptAccRate", "Tỷ lệ BP duyệt")]: r.deptAccRate,
-      [t("expToEnroll", "Dự kiến nhận việc")]: r.expectedEnrollDate,
-      [t("todayEnrolled", "Thực tế nhận việc")]: r.actualEnrollDate,
-      [t("employmentRate", "Tỷ lệ nhận việc")]: r.employmentRate,
-      [t("offerCycleTimeAvg", "TG mời việc TB")]: r.offerCycleTimeAvg,
-      [t("enrolledCycleTimeAvg", "TG tuyển dụng TB")]: r.enrolledCycleTimeAvg,
-      [t("totalRecruitedUntilToday", "Tổng đã tuyển")]: r.totalRecruitedUntilToday,
-      [t("stillInNeedUntilToday", "Còn thiếu")]: r.stillInNeedUntilToday,
-      [t("actualVacancies", "Số lượng thiếu thực tế")]: r.actualVacancies,
+      [t("division", "Cấp sở")]: r.dem_dept,
       [t("note", "Ghi chú")]: r.dem_note || "",
+      [t("demand", "Nhu Cầu")]: r.demand,
+      [t("position", "Vị Trí")]: r.position,
+      [t("comeToInterview", "Đến Phỏng Vấn")]: r.comeToInterview,
+      [t("accByHR", "HR Duyệt")]: r.accByHR,
+      [t("accByDept", "PB Duyệt")]: r.accByDept,
+      [t("expToEnroll", "Dự Kiến Vào Làm")]: r.expectedEnrollDate,
+      [t("todayEnrolled", "Vào Làm Hôm Nay")]: r.actualEnrollDate,
+      [t("totalRecruitedUntilToday", "Tổng Đã Tuyển")]: r.totalRecruitedUntilToday,
+      [t("stillInNeedUntilToday", "Còn thiếu")]: r.stillInNeedUntilToday,
+      [t("actualVacancies", "Số Lượng Thực Tế")]: r.actualVacancies,
     }));
 
     // Append Total row at the bottom
     exportData.push({
-      STT: "" as any,
-      [t("demandId", "Mã đơn")]: t("total", "Tổng cộng"),
-      [t("division", "Cấp sở")]: "",
+      ID: t("total", "Tổng cộng"),
+      [t("deptUnit", "Đơn Vị")]: "",
       [t("department", "Bộ phận")]: "",
-      [t("unit", "Đơn vị")]: "",
-      [t("amount", "Nhu cầu")]: summaryTotals.demand,
-      [t("position", "Vị trí")]: "",
-      [t("comeToInterview", "Đến phỏng vấn")]: summaryTotals.comeToInterview,
-      [t("comeByBus", "Đi bằng xe bus")]: summaryTotals.comeByBus,
-      [t("accByHR", "HR Duyệt")]: summaryTotals.accByHR,
-      [t("accByDept", "BP Duyệt")]: summaryTotals.accByDept,
-      [t("deptAccRate", "Tỷ lệ BP duyệt")]: summaryTotals.deptAccRate,
-      [t("expToEnroll", "Dự kiến nhận việc")]: summaryTotals.expectedEnrollDate,
-      [t("todayEnrolled", "Thực tế nhận việc")]: summaryTotals.actualEnrollDate,
-      [t("employmentRate", "Tỷ lệ nhận việc")]: summaryTotals.employmentRate,
-      [t("offerCycleTimeAvg", "TG mời việc TB")]: summaryTotals.offerCycleTimeAvg,
-      [t("enrolledCycleTimeAvg", "TG tuyển dụng TB")]: summaryTotals.enrolledCycleTimeAvg,
-      [t("totalRecruitedUntilToday", "Tổng đã tuyển")]: summaryTotals.totalRecruitedUntilToday,
-      [t("stillInNeedUntilToday", "Còn thiếu")]: summaryTotals.stillInNeedUntilToday,
-      [t("actualVacancies", "Số lượng thiếu thực tế")]: summaryTotals.actualVacancies,
+      [t("division", "Cấp sở")]: "",
       [t("note", "Ghi chú")]: "",
+      [t("demand", "Nhu Cầu")]: summaryTotals.demand,
+      [t("position", "Vị Trí")]: "",
+      [t("comeToInterview", "Đến Phỏng Vấn")]: summaryTotals.comeToInterview,
+      [t("accByHR", "HR Duyệt")]: summaryTotals.accByHR,
+      [t("accByDept", "PB Duyệt")]: summaryTotals.accByDept,
+      [t("expToEnroll", "Dự Kiến Vào Làm")]: summaryTotals.expectedEnrollDate,
+      [t("todayEnrolled", "Vào Làm Hôm Nay")]: summaryTotals.actualEnrollDate,
+      [t("totalRecruitedUntilToday", "Tổng Đã Tuyển")]: summaryTotals.totalRecruitedUntilToday,
+      [t("stillInNeedUntilToday", "Còn thiếu")]: summaryTotals.stillInNeedUntilToday,
+      [t("actualVacancies", "Số Lượng Thực Tế")]: summaryTotals.actualVacancies,
     });
 
     const worksheet = XLSX.utils.json_to_sheet(exportData);
@@ -434,24 +422,21 @@ function RecruitingReportContent() {
   };
 
   const ALL_COLUMNS = [
-    { key: "id_code", label: t("demandId", "Mã đơn") },
-    { key: "dem_dept", label: t("division", "Cấp sở") },
+    { key: "id_code", label: "ID" },
+    { key: "dem_unit", label: t("deptUnit", "Đơn Vị") },
     { key: "dem_sub_department", label: t("department", "Bộ phận") },
-    { key: "dem_unit", label: t("unit", "Đơn vị") },
+    { key: "dem_dept", label: t("division", "Cấp sở") },
     { key: "dem_note", label: t("note", "Ghi chú") },
-    { key: "demand", label: t("amount", "Nhu cầu") },
-    { key: "position", label: t("position", "Vị trí") },
-    { key: "comeToInterview", label: t("comeToInterview", "Đến PV") },
-    { key: "comeByBus", label: t("comeByBus", "Đi xe bus") },
+    { key: "demand", label: t("demand", "Nhu Cầu") },
+    { key: "position", label: t("position", "Vị Trí") },
+    { key: "comeToInterview", label: t("comeToInterview", "Đến Phỏng Vấn") },
     { key: "accByHR", label: t("accByHR", "HR Duyệt") },
-    { key: "accByDept", label: t("accByDept", "BP Duyệt") },
-    { key: "deptAccRate", label: t("deptAccRate", "Tỷ lệ BP duyệt") },
-    { key: "expectedEnrollDate", label: t("expToEnroll", "DK nhận việc") },
-    { key: "actualEnrollDate", label: t("todayEnrolled", "TT nhận việc") },
-    { key: "employmentRate", label: t("employmentRate", "Tỷ lệ nhận việc") },
-    { key: "offerCycleTimeAvg", label: t("offerCycleTimeAvg", "TG mời việc TB") },
-    { key: "enrolledCycleTimeAvg", label: t("enrolledCycleTimeAvg", "TG tuyển TB") },
-    { key: "actualVacancies", label: t("actualVacancies", "Thiếu thực tế") },
+    { key: "accByDept", label: t("accByDept", "PB Duyệt") },
+    { key: "expectedEnrollDate", label: t("expToEnroll", "Dự Kiến Vào Làm") },
+    { key: "actualEnrollDate", label: t("todayEnrolled", "Vào Làm Hôm Nay") },
+    { key: "totalRecruitedUntilToday", label: t("totalRecruitedUntilToday", "Tổng Đã Tuyển") },
+    { key: "stillInNeedUntilToday", label: t("stillInNeedUntilToday", "Còn thiếu") },
+    { key: "actualVacancies", label: t("actualVacancies", "Số Lượng Thực Tế") },
   ];
 
   const isColVisible = (colKey: string) => !hiddenCols.includes(colKey);
@@ -728,12 +713,10 @@ function RecruitingReportContent() {
           <table className="w-full text-left text-xs whitespace-nowrap border-collapse">
             <thead className="sticky top-0 z-20 bg-[#e6e9ee] dark:bg-[#121214] border-b border-[#d0d5dd] dark:border-[#26262C]">
               <tr className="text-[11px] font-bold text-slate-700 dark:text-zinc-300 uppercase tracking-wider select-none">
-                <th className="py-2.5 px-2.5 text-center w-10">#</th>
-
                 {isColVisible("id_code") && (
                   <th className="py-2.5 px-2.5">
                     <ExcelColumnFilter
-                      title={t("demandId", "Mã đơn")}
+                      title="ID"
                       columnKey="id_code"
                       distinctValues={getDistinctValues("id_code")}
                       selectedValues={excelFilters["id_code"]}
@@ -744,16 +727,16 @@ function RecruitingReportContent() {
                   </th>
                 )}
 
-                {isColVisible("dem_dept") && (
+                {isColVisible("dem_unit") && (
                   <th className="py-2.5 px-2.5">
                     <ExcelColumnFilter
-                      title={t("division", "Cấp sở")}
-                      columnKey="dem_dept"
-                      distinctValues={getDistinctValues("dem_dept")}
-                      selectedValues={excelFilters["dem_dept"]}
-                      onFilterChange={(v) => setFilter("dem_dept", v)}
-                      sortDirection={sortConfig?.key === "dem_dept" ? sortConfig.direction : null}
-                      onSortChange={(dir) => setSort("dem_dept", dir)}
+                      title={t("deptUnit", "Đơn Vị")}
+                      columnKey="dem_unit"
+                      distinctValues={getDistinctValues("dem_unit")}
+                      selectedValues={excelFilters["dem_unit"]}
+                      onFilterChange={(v) => setFilter("dem_unit", v)}
+                      sortDirection={sortConfig?.key === "dem_unit" ? sortConfig.direction : null}
+                      onSortChange={(dir) => setSort("dem_unit", dir)}
                     />
                   </th>
                 )}
@@ -774,16 +757,16 @@ function RecruitingReportContent() {
                   </th>
                 )}
 
-                {isColVisible("dem_unit") && (
+                {isColVisible("dem_dept") && (
                   <th className="py-2.5 px-2.5">
                     <ExcelColumnFilter
-                      title={t("unit", "Đơn vị")}
-                      columnKey="dem_unit"
-                      distinctValues={getDistinctValues("dem_unit")}
-                      selectedValues={excelFilters["dem_unit"]}
-                      onFilterChange={(v) => setFilter("dem_unit", v)}
-                      sortDirection={sortConfig?.key === "dem_unit" ? sortConfig.direction : null}
-                      onSortChange={(dir) => setSort("dem_unit", dir)}
+                      title={t("division", "Cấp sở")}
+                      columnKey="dem_dept"
+                      distinctValues={getDistinctValues("dem_dept")}
+                      selectedValues={excelFilters["dem_dept"]}
+                      onFilterChange={(v) => setFilter("dem_dept", v)}
+                      sortDirection={sortConfig?.key === "dem_dept" ? sortConfig.direction : null}
+                      onSortChange={(dir) => setSort("dem_dept", dir)}
                     />
                   </th>
                 )}
@@ -795,7 +778,7 @@ function RecruitingReportContent() {
                 {isColVisible("demand") && (
                   <th className="py-2.5 px-2.5 text-center bg-blue-50/60 dark:bg-blue-950/20">
                     <ExcelColumnFilter
-                      title={t("amount", "Nhu cầu")}
+                      title={t("demand", "Nhu Cầu")}
                       columnKey="demand"
                       align="center"
                       distinctValues={getDistinctValues("demand")}
@@ -810,7 +793,7 @@ function RecruitingReportContent() {
                 {isColVisible("position") && (
                   <th className="py-2.5 px-2.5">
                     <ExcelColumnFilter
-                      title={t("position", "Vị trí")}
+                      title={t("position", "Vị Trí")}
                       columnKey="position"
                       distinctValues={getDistinctValues("position")}
                       selectedValues={excelFilters["position"]}
@@ -824,7 +807,7 @@ function RecruitingReportContent() {
                 {isColVisible("comeToInterview") && (
                   <th className="py-2.5 px-2.5 text-center">
                     <ExcelColumnFilter
-                      title={t("comeToInterview", "Đến PV")}
+                      title={t("comeToInterview", "Đến Phỏng Vấn")}
                       columnKey="comeToInterview"
                       align="center"
                       distinctValues={getDistinctValues("comeToInterview")}
@@ -834,21 +817,6 @@ function RecruitingReportContent() {
                         sortConfig?.key === "comeToInterview" ? sortConfig.direction : null
                       }
                       onSortChange={(dir) => setSort("comeToInterview", dir)}
-                    />
-                  </th>
-                )}
-
-                {isColVisible("comeByBus") && (
-                  <th className="py-2.5 px-2.5 text-center">
-                    <ExcelColumnFilter
-                      title={t("comeByBus", "Đi xe bus")}
-                      columnKey="comeByBus"
-                      align="center"
-                      distinctValues={getDistinctValues("comeByBus")}
-                      selectedValues={excelFilters["comeByBus"]}
-                      onFilterChange={(v) => setFilter("comeByBus", v)}
-                      sortDirection={sortConfig?.key === "comeByBus" ? sortConfig.direction : null}
-                      onSortChange={(dir) => setSort("comeByBus", dir)}
                     />
                   </th>
                 )}
@@ -871,7 +839,7 @@ function RecruitingReportContent() {
                 {isColVisible("accByDept") && (
                   <th className="py-2.5 px-2.5 text-center">
                     <ExcelColumnFilter
-                      title={t("accByDept", "BP Duyệt")}
+                      title={t("accByDept", "PB Duyệt")}
                       columnKey="accByDept"
                       align="center"
                       distinctValues={getDistinctValues("accByDept")}
@@ -883,27 +851,10 @@ function RecruitingReportContent() {
                   </th>
                 )}
 
-                {isColVisible("deptAccRate") && (
-                  <th className="py-2.5 px-2.5 text-center">
-                    <ExcelColumnFilter
-                      title={t("deptAccRate", "Tỷ lệ BP duyệt")}
-                      columnKey="deptAccRate"
-                      align="center"
-                      distinctValues={getDistinctValues("deptAccRate")}
-                      selectedValues={excelFilters["deptAccRate"]}
-                      onFilterChange={(v) => setFilter("deptAccRate", v)}
-                      sortDirection={
-                        sortConfig?.key === "deptAccRate" ? sortConfig.direction : null
-                      }
-                      onSortChange={(dir) => setSort("deptAccRate", dir)}
-                    />
-                  </th>
-                )}
-
                 {isColVisible("expectedEnrollDate") && (
                   <th className="py-2.5 px-2.5 text-center">
                     <ExcelColumnFilter
-                      title={t("expToEnroll", "DK nhận việc")}
+                      title={t("expToEnroll", "Dự Kiến Vào Làm")}
                       columnKey="expectedEnrollDate"
                       align="center"
                       distinctValues={getDistinctValues("expectedEnrollDate")}
@@ -920,7 +871,7 @@ function RecruitingReportContent() {
                 {isColVisible("actualEnrollDate") && (
                   <th className="py-2.5 px-2.5 text-center bg-emerald-50/60 dark:bg-emerald-950/20">
                     <ExcelColumnFilter
-                      title={t("todayEnrolled", "TT nhận việc")}
+                      title={t("todayEnrolled", "Vào Làm Hôm Nay")}
                       columnKey="actualEnrollDate"
                       align="center"
                       distinctValues={getDistinctValues("actualEnrollDate")}
@@ -934,53 +885,36 @@ function RecruitingReportContent() {
                   </th>
                 )}
 
-                {isColVisible("employmentRate") && (
+                {isColVisible("totalRecruitedUntilToday") && (
                   <th className="py-2.5 px-2.5 text-center">
                     <ExcelColumnFilter
-                      title={t("employmentRate", "Tỷ lệ nhận việc")}
-                      columnKey="employmentRate"
+                      title={t("totalRecruitedUntilToday", "Tổng Đã Tuyển")}
+                      columnKey="totalRecruitedUntilToday"
                       align="center"
-                      distinctValues={getDistinctValues("employmentRate")}
-                      selectedValues={excelFilters["employmentRate"]}
-                      onFilterChange={(v) => setFilter("employmentRate", v)}
+                      distinctValues={getDistinctValues("totalRecruitedUntilToday")}
+                      selectedValues={excelFilters["totalRecruitedUntilToday"]}
+                      onFilterChange={(v) => setFilter("totalRecruitedUntilToday", v)}
                       sortDirection={
-                        sortConfig?.key === "employmentRate" ? sortConfig.direction : null
+                        sortConfig?.key === "totalRecruitedUntilToday" ? sortConfig.direction : null
                       }
-                      onSortChange={(dir) => setSort("employmentRate", dir)}
+                      onSortChange={(dir) => setSort("totalRecruitedUntilToday", dir)}
                     />
                   </th>
                 )}
 
-                {isColVisible("offerCycleTimeAvg") && (
+                {isColVisible("stillInNeedUntilToday") && (
                   <th className="py-2.5 px-2.5 text-center">
                     <ExcelColumnFilter
-                      title={t("offerCycleTimeAvg", "TG mời việc TB")}
-                      columnKey="offerCycleTimeAvg"
+                      title={t("stillInNeedUntilToday", "Còn thiếu")}
+                      columnKey="stillInNeedUntilToday"
                       align="center"
-                      distinctValues={getDistinctValues("offerCycleTimeAvg")}
-                      selectedValues={excelFilters["offerCycleTimeAvg"]}
-                      onFilterChange={(v) => setFilter("offerCycleTimeAvg", v)}
+                      distinctValues={getDistinctValues("stillInNeedUntilToday")}
+                      selectedValues={excelFilters["stillInNeedUntilToday"]}
+                      onFilterChange={(v) => setFilter("stillInNeedUntilToday", v)}
                       sortDirection={
-                        sortConfig?.key === "offerCycleTimeAvg" ? sortConfig.direction : null
+                        sortConfig?.key === "stillInNeedUntilToday" ? sortConfig.direction : null
                       }
-                      onSortChange={(dir) => setSort("offerCycleTimeAvg", dir)}
-                    />
-                  </th>
-                )}
-
-                {isColVisible("enrolledCycleTimeAvg") && (
-                  <th className="py-2.5 px-2.5 text-center">
-                    <ExcelColumnFilter
-                      title={t("enrolledCycleTimeAvg", "TG tuyển TB")}
-                      columnKey="enrolledCycleTimeAvg"
-                      align="center"
-                      distinctValues={getDistinctValues("enrolledCycleTimeAvg")}
-                      selectedValues={excelFilters["enrolledCycleTimeAvg"]}
-                      onFilterChange={(v) => setFilter("enrolledCycleTimeAvg", v)}
-                      sortDirection={
-                        sortConfig?.key === "enrolledCycleTimeAvg" ? sortConfig.direction : null
-                      }
-                      onSortChange={(dir) => setSort("enrolledCycleTimeAvg", dir)}
+                      onSortChange={(dir) => setSort("stillInNeedUntilToday", dir)}
                     />
                   </th>
                 )}
@@ -988,7 +922,7 @@ function RecruitingReportContent() {
                 {isColVisible("actualVacancies") && (
                   <th className="py-2.5 px-2.5 text-center bg-amber-50/60 dark:bg-amber-950/20">
                     <ExcelColumnFilter
-                      title={t("actualVacancies", "Thiếu thực tế")}
+                      title={t("actualVacancies", "Số Lượng Thực Tế")}
                       columnKey="actualVacancies"
                       align="center"
                       distinctValues={getDistinctValues("actualVacancies")}
@@ -1007,7 +941,7 @@ function RecruitingReportContent() {
             <tbody className="divide-y divide-zinc-200/70 dark:divide-[#26262C]">
               {loading ? (
                 <tr>
-                  <td colSpan={20} className="py-16 text-center text-zinc-500">
+                  <td colSpan={15} className="py-16 text-center text-zinc-500">
                     <div className="inline-flex items-center gap-2">
                       <RefreshCw className="w-4 h-4 animate-spin text-rose-500" />
                       <span>{t("loading", "Đang tải dữ liệu báo cáo tuyển dụng...")}</span>
@@ -1016,22 +950,17 @@ function RecruitingReportContent() {
                 </tr>
               ) : paginatedRows.length === 0 ? (
                 <tr>
-                  <td colSpan={20} className="py-16 text-center text-zinc-500">
+                  <td colSpan={15} className="py-16 text-center text-zinc-500">
                     {t("noData", "Không có dữ liệu trong khoảng thời gian này")}
                   </td>
                 </tr>
               ) : (
                 paginatedRows.map((r, idx) => {
-                  const rowIndex = (currentPage - 1) * pageSize + idx + 1;
                   return (
                     <tr
                       key={`${r.id_code}-${r.dem_dept}-${r.dem_unit}-${r.position}-${idx}`}
                       className="hover:bg-rose-50/40 dark:hover:bg-zinc-800/40 transition-colors"
                     >
-                      <td className="py-2 px-2.5 text-center text-zinc-400 font-mono text-[11px]">
-                        {rowIndex}
-                      </td>
-
                       {isColVisible("id_code") && (
                         <td className="py-2 px-2.5 font-mono font-bold text-rose-600 dark:text-rose-400">
                           <Link
@@ -1044,9 +973,9 @@ function RecruitingReportContent() {
                         </td>
                       )}
 
-                      {isColVisible("dem_dept") && (
-                        <td className="py-2 px-2.5 font-semibold text-zinc-800 dark:text-zinc-200">
-                          {r.dem_dept || "-"}
+                      {isColVisible("dem_unit") && (
+                        <td className="py-2 px-2.5 text-zinc-700 dark:text-zinc-300 font-medium">
+                          {r.dem_unit || "-"}
                         </td>
                       )}
 
@@ -1056,9 +985,9 @@ function RecruitingReportContent() {
                         </td>
                       )}
 
-                      {isColVisible("dem_unit") && (
-                        <td className="py-2 px-2.5 text-zinc-700 dark:text-zinc-300 font-medium">
-                          {getUnitDisplayName(r)}
+                      {isColVisible("dem_dept") && (
+                        <td className="py-2 px-2.5 font-semibold text-zinc-800 dark:text-zinc-200">
+                          {r.dem_dept || "-"}
                         </td>
                       )}
 
@@ -1112,12 +1041,6 @@ function RecruitingReportContent() {
                         </td>
                       )}
 
-                      {isColVisible("comeByBus") && (
-                        <td className="py-2 px-2.5 text-center tabular-nums text-zinc-700 dark:text-zinc-300">
-                          {r.comeByBus}
-                        </td>
-                      )}
-
                       {isColVisible("accByHR") && (
                         <td className="py-2 px-2.5 text-center font-bold tabular-nums">
                           {r.accByHR > 0 ? (
@@ -1145,12 +1068,6 @@ function RecruitingReportContent() {
                           ) : (
                             <span className="text-zinc-400">0</span>
                           )}
-                        </td>
-                      )}
-
-                      {isColVisible("deptAccRate") && (
-                        <td className="py-2 px-2.5 text-center tabular-nums font-semibold text-zinc-700 dark:text-zinc-300">
-                          {r.deptAccRate}
                         </td>
                       )}
 
@@ -1184,21 +1101,15 @@ function RecruitingReportContent() {
                         </td>
                       )}
 
-                      {isColVisible("employmentRate") && (
-                        <td className="py-2 px-2.5 text-center tabular-nums font-semibold text-zinc-700 dark:text-zinc-300">
-                          {r.employmentRate}
+                      {isColVisible("totalRecruitedUntilToday") && (
+                        <td className="py-2 px-2.5 text-center font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
+                          {r.totalRecruitedUntilToday}
                         </td>
                       )}
 
-                      {isColVisible("offerCycleTimeAvg") && (
-                        <td className="py-2 px-2.5 text-center tabular-nums text-zinc-700 dark:text-zinc-300">
-                          {r.offerCycleTimeAvg}
-                        </td>
-                      )}
-
-                      {isColVisible("enrolledCycleTimeAvg") && (
-                        <td className="py-2 px-2.5 text-center tabular-nums text-zinc-700 dark:text-zinc-300">
-                          {r.enrolledCycleTimeAvg}
+                      {isColVisible("stillInNeedUntilToday") && (
+                        <td className="py-2 px-2.5 text-center font-bold tabular-nums text-amber-700 dark:text-amber-400">
+                          {r.stillInNeedUntilToday}
                         </td>
                       )}
 
@@ -1225,15 +1136,14 @@ function RecruitingReportContent() {
             {filteredRows.length > 0 && (
               <tfoot className="sticky bottom-0 z-20 bg-zinc-100 dark:bg-[#1e1e24] border-t-2 border-rose-500/40 font-extrabold text-xs text-zinc-900 dark:text-white shadow-inner">
                 <tr>
-                  <td className="py-2.5 px-2.5 text-center text-rose-600 dark:text-rose-400">Σ</td>
                   {isColVisible("id_code") && (
                     <td className="py-2.5 px-2.5 uppercase tracking-wide text-rose-600 dark:text-rose-400">
-                      {t("total", "Tổng cộng")} ({filteredRows.length})
+                      Σ {t("total", "Tổng cộng")} ({filteredRows.length})
                     </td>
                   )}
-                  {isColVisible("dem_dept") && <td className="py-2.5 px-2.5"></td>}
-                  {isColVisible("dem_sub_department") && <td className="py-2.5 px-2.5"></td>}
                   {isColVisible("dem_unit") && <td className="py-2.5 px-2.5"></td>}
+                  {isColVisible("dem_sub_department") && <td className="py-2.5 px-2.5"></td>}
+                  {isColVisible("dem_dept") && <td className="py-2.5 px-2.5"></td>}
                   {isColVisible("dem_note") && <td className="py-2.5 px-2"></td>}
 
                   {isColVisible("demand") && (
@@ -1250,12 +1160,6 @@ function RecruitingReportContent() {
                     </td>
                   )}
 
-                  {isColVisible("comeByBus") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums">
-                      {summaryTotals.comeByBus}
-                    </td>
-                  )}
-
                   {isColVisible("accByHR") && (
                     <td className="py-2.5 px-2.5 text-center tabular-nums text-sky-600 dark:text-sky-400">
                       {summaryTotals.accByHR}
@@ -1265,12 +1169,6 @@ function RecruitingReportContent() {
                   {isColVisible("accByDept") && (
                     <td className="py-2.5 px-2.5 text-center tabular-nums text-violet-600 dark:text-violet-400">
                       {summaryTotals.accByDept}
-                    </td>
-                  )}
-
-                  {isColVisible("deptAccRate") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums">
-                      {summaryTotals.deptAccRate}
                     </td>
                   )}
 
@@ -1286,21 +1184,15 @@ function RecruitingReportContent() {
                     </td>
                   )}
 
-                  {isColVisible("employmentRate") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums">
-                      {summaryTotals.employmentRate}
+                  {isColVisible("totalRecruitedUntilToday") && (
+                    <td className="py-2.5 px-2.5 text-center tabular-nums text-emerald-700 dark:text-emerald-400">
+                      {summaryTotals.totalRecruitedUntilToday}
                     </td>
                   )}
 
-                  {isColVisible("offerCycleTimeAvg") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums">
-                      {summaryTotals.offerCycleTimeAvg}
-                    </td>
-                  )}
-
-                  {isColVisible("enrolledCycleTimeAvg") && (
-                    <td className="py-2.5 px-2.5 text-center tabular-nums">
-                      {summaryTotals.enrolledCycleTimeAvg}
+                  {isColVisible("stillInNeedUntilToday") && (
+                    <td className="py-2.5 px-2.5 text-center tabular-nums text-amber-700 dark:text-amber-400">
+                      {summaryTotals.stillInNeedUntilToday}
                     </td>
                   )}
 
