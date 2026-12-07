@@ -471,7 +471,7 @@ export const vi = {
   mprCode: "Mã MPR",
   locApply: "Vị trí tuyển dụng",
   subPositionInput: "Vị trí phụ",
-  card1Title: "Thông Tin Cá Nhân & Ảnh Chân Dung",
+  card1Title: "Thông Tin Cá Nhân",
   card2Title: "Thông Tin Nhu Cầu Tuyển Dụng",
   card3Title: "Thông Tin Tuyển Dụng & Đánh Giá",
   card4Title: "Thông Tin Nhân Sự HRM",

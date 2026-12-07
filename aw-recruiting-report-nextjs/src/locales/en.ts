@@ -473,7 +473,7 @@ export const en: Record<TranslationKey, string> = {
   mprCode: "MPR Code",
   locApply: "Hiring Position",
   subPositionInput: "Sub Position",
-  card1Title: "Personal Info & 3x4 Photo",
+  card1Title: "Personal Info",
   card2Title: "Recruitment Demand Information",
   card3Title: "Recruitment & Interview Info",
   card4Title: "HRM Personnel Information",

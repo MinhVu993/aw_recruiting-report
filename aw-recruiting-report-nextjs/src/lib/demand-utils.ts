@@ -74,13 +74,24 @@ export function isDemandClosed(item: DemandStatusSource): boolean {
 
 /**
  * Kiểm tra xem chỉ tiêu tuyển dụng có đang tạm dừng hay không.
+ * Được tính là on_hold khi có ngày bắt đầu tạm dừng (dem_pause_start_at)
+ * và chưa có ngày kết thúc (dem_pause_end_at) hoặc hôm nay <= dem_pause_end_at.
  */
 export function isDemandOnHold(item: DemandStatusSource): boolean {
   if (!item) return false;
   if (isDemandClosed(item)) return false;
   if (item.status === "on_hold") return true;
-  const pauseStart = item.dem_pause_start_at ?? item.demPauseStartAt;
-  return Boolean(pauseStart && pauseStart !== "-" && pauseStart !== "no");
+
+  const rawStart = item.dem_pause_start_at ?? item.demPauseStartAt;
+  const pauseStart = String(rawStart || "").trim();
+  if (!pauseStart || pauseStart === "-" || pauseStart === "no") return false;
+
+  const rawEnd = item.dem_pause_end_at ?? item.demPauseEndAt;
+  const pauseEnd = String(rawEnd || "").trim();
+  if (!pauseEnd || pauseEnd === "-" || pauseEnd === "no") return true;
+
+  const todayStr = new Date().toISOString().slice(0, 10);
+  return todayStr <= pauseEnd.slice(0, 10);
 }
 
 /**

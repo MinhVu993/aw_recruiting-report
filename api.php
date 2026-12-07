@@ -326,7 +326,19 @@ class awRecruitingReportCtrl extends Controller
     }
     public function getDemandByDept(Request $req)
     {
+        $today = date("Y-m-d");
+
         $demands = Demand::where("dem_dept", $req->dem_dept)
+            ->where(function ($q) use ($today) {
+                // Loại bỏ đơn đang trong thời gian tạm dừng (On Hold)
+                $q->whereNull("dem_pause_start_at")
+                    ->orWhere("dem_pause_start_at", "=", "")
+                    ->orWhere(function ($q2) use ($today) {
+                        $q2->whereNotNull("dem_pause_end_at")
+                            ->where("dem_pause_end_at", "!=", "")
+                            ->where("dem_pause_end_at", "<", $today);
+                    });
+            })
             ->orderBy("id", "asc")
             ->get();
         $filteredDemands = $demands
